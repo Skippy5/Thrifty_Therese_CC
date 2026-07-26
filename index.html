@@ -1,0 +1,2425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thrifty Therese CC</title>
+<style>
+/* ============================================================
+   THRIFTY THERESE — CC
+   Palette (committed, 6 named colors):
+     newsprint   #EDE6D6   the paper everything is wrapped in
+     cardboard   #C9A87C   flats, boxes, the folding table
+     asphalt     #2A2724   driveway, ink, 7:40am shadow
+     cashbox     #2E6B4F   the green metal cash box
+     signal      #D9702B   the hand-lettered arrow sign
+     sharpie     #26375B   the marker on the masking tape
+   ============================================================ */
+:root{
+  --newsprint:#EDE6D6; --cardboard:#C9A87C; --asphalt:#2A2724;
+  --cashbox:#2E6B4F; --signal:#D9702B; --sharpie:#26375B;
+  --paper:#F6F1E4; --shade:rgba(42,39,36,.22);
+  --hand:"Segoe Script","Bradley Hand","Snell Roundhand","Comic Sans MS",cursive;
+  --clerk:Verdana,Geneva,Tahoma,sans-serif;
+  --ledger:Georgia,"Iowan Old Style",Palatino,serif;
+  --anim:1;
+}
+@media (prefers-reduced-motion: reduce){ :root{ --anim:.18 } }
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--asphalt);
+  color:var(--asphalt);
+  font-family:var(--ledger);
+  overflow:hidden;
+}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+
+/* ---------- shell ---------- */
+#app{
+  display:grid;
+  grid-template-columns:1fr 344px;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  height:100vh;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),
+    linear-gradient(180deg,#3a3630,#2A2724);
+}
+#topbar{
+  grid-column:1/3;
+  display:flex;align-items:center;gap:14px;
+  padding:6px 14px;
+  background:var(--asphalt);
+  border-bottom:3px solid var(--signal);
+  color:var(--newsprint);
+}
+#topbar .brand{
+  font-family:var(--hand);font-size:24px;color:var(--signal);
+  letter-spacing:.5px;text-shadow:1px 1px 0 #000;
+}
+#topbar .brand span{color:var(--newsprint)}
+#topbar .tick{font-family:var(--clerk);font-size:11px;color:#b9b0a0;letter-spacing:.08em}
+#topbar .spacer{flex:1}
+#topbar .goalbar{width:200px;height:12px;border:2px solid #55504a;background:#1c1a18;position:relative}
+#topbar .goalbar i{display:block;height:100%;background:var(--cashbox);transition:width calc(.4s*var(--anim))}
+#topbar .goalbar b{
+  position:absolute;inset:0;font-family:var(--clerk);font-size:9px;color:#EDE6D6;
+  display:grid;place-items:center;font-weight:400;text-shadow:0 0 3px #000;
+}
+
+#stage{
+  grid-column:1;min-height:0;overflow:auto;padding:16px 18px 18px;
+  background:
+    radial-gradient(1100px 500px at 20% -10%, rgba(255,240,200,.16), transparent 60%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 3px,transparent 3px 6px),
+    var(--asphalt);
+}
+#side{
+  grid-column:2;min-height:0;overflow:auto;
+  background:var(--newsprint);
+  border-left:4px solid var(--cardboard);
+  padding:10px 10px 16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+#bottombar{
+  grid-column:1/3;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+  padding:8px 16px;
+  background:linear-gradient(180deg,#38332c,#221f1c);
+  border-top:3px solid var(--cardboard);
+}
+
+/* ---------- scrollbars ---------- */
+#stage::-webkit-scrollbar,#side::-webkit-scrollbar{width:10px}
+#stage::-webkit-scrollbar-thumb{background:#4d473f;border-radius:6px}
+#side::-webkit-scrollbar-thumb{background:var(--cardboard);border-radius:6px}
+
+/* ---------- signage / headings ---------- */
+.sign{
+  display:inline-block;background:var(--paper);color:var(--sharpie);
+  font-family:var(--hand);font-size:26px;padding:6px 22px 8px;
+  border:2px solid #b9ad93;box-shadow:3px 4px 0 rgba(0,0,0,.45);
+  transform:rotate(-1.2deg);position:relative;
+}
+.sign::after{
+  content:"";position:absolute;left:50%;top:-9px;width:26px;height:12px;
+  background:rgba(240,235,215,.72);transform:translateX(-50%) rotate(-4deg);
+  box-shadow:0 1px 2px rgba(0,0,0,.3);
+}
+.sub{font-family:var(--clerk);font-size:11px;color:#c8c0b0;letter-spacing:.09em;margin:8px 0 14px}
+.stage-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+
+/* ---------- the folding table ---------- */
+.table-top{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.16)),
+    var(--cardboard);
+  border:1px solid #8d7450;border-radius:3px;
+  padding:16px 14px 20px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25), 0 12px 22px rgba(0,0,0,.45);
+  position:relative;
+}
+.table-top::before{
+  content:"";position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.22);
+  pointer-events:none;border-radius:2px;
+}
+.grid-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+
+/* ---------- item cards: objects on a table ---------- */
+.item-card{
+  position:relative;background:var(--paper);transform:rotate(var(--tilt,0deg));
+  border:1px solid #cbbfa4;border-radius:2px;
+  padding:12px 12px 10px;min-height:180px;
+  display:flex;flex-direction:column;gap:6px;
+  box-shadow:2px 3px 0 rgba(0,0,0,.28), 0 8px 14px rgba(0,0,0,.28);
+  transition:transform calc(.16s*var(--anim)), box-shadow calc(.16s*var(--anim));
+  background-image:
+    repeating-linear-gradient(45deg,rgba(160,140,105,.045) 0 2px,transparent 2px 5px);
+}
+.item-card:hover{transform:translateY(-3px) rotate(0deg);box-shadow:3px 5px 0 rgba(0,0,0,.3),0 14px 22px rgba(0,0,0,.36)}
+.item-card.sold{opacity:.42;filter:grayscale(.6)}
+.item-card.lens-target{box-shadow:0 0 0 3px var(--signal), 0 14px 22px rgba(0,0,0,.4)}
+.item-card .tape{
+  position:absolute;top:-8px;left:14px;width:44px;height:16px;
+  background:rgba(238,231,208,.8);border:1px solid rgba(0,0,0,.08);
+  transform:rotate(-5deg);box-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.glyph{font-size:26px;line-height:1;filter:saturate(.8)}
+.item-name{font-family:var(--ledger);font-size:14.5px;margin:0;line-height:1.18;font-weight:700}
+.item-meta{font-family:var(--clerk);font-size:9.5px;letter-spacing:.06em;color:#6d6455;text-transform:uppercase}
+.pricetag{
+  position:absolute;right:8px;top:10px;
+  background:#F3EEDD;color:var(--sharpie);font-family:var(--hand);font-size:20px;
+  padding:2px 9px 3px;transform:rotate(3.5deg);
+  border:1px solid #d6cbb0;box-shadow:1px 2px 0 rgba(0,0,0,.25);
+}
+.pricetag.cut{color:var(--signal)}
+.pricetag.cut::before{
+  content:"";position:absolute;left:4%;right:4%;top:52%;height:2px;background:var(--signal);
+  transform:rotate(-8deg);opacity:.55;
+}
+.appraisal{
+  font-family:var(--clerk);font-size:10px;line-height:1.5;
+  background:#fffdf6;border:1px dashed #b9ad93;padding:6px 7px;color:#3b352c;
+}
+.appraisal b{color:var(--sharpie)}
+.appraisal .est{font-family:var(--hand);font-size:15px;color:var(--cashbox)}
+.appraisal .bad{color:#8e2f22}
+.card-actions{margin-top:auto;display:flex;gap:5px;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--clerk);font-size:10.5px;letter-spacing:.05em;
+  background:var(--paper);color:var(--asphalt);
+  border:1px solid #8a7d63;border-bottom-width:3px;border-radius:2px;
+  padding:5px 9px;transition:transform calc(.1s*var(--anim)),background calc(.1s*var(--anim));
+}
+.btn:hover:not(:disabled){background:#fffdf3;transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);border-bottom-width:1px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.go{background:var(--cashbox);color:#f2f7f2;border-color:#1d4a36}
+.btn.go:hover:not(:disabled){background:#377e5d}
+.btn.hot{background:var(--signal);color:#2a1d10;border-color:#9c4d17}
+.btn.hot:hover:not(:disabled){background:#e88439}
+.btn.big{font-size:13px;padding:9px 18px}
+.btn.ghost{background:transparent;color:var(--newsprint);border-color:#6b6355}
+.btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.08)}
+
+/* ---------- venue signs (morning) ---------- */
+.venue-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:6px}
+.venue-card{
+  background:var(--paper);border:1px solid #b6aa8f;padding:14px 14px 12px;
+  box-shadow:3px 5px 0 rgba(0,0,0,.4);position:relative;text-align:left;
+  transform:rotate(var(--tilt,-.6deg));transition:transform calc(.14s*var(--anim));
+  display:flex;flex-direction:column;gap:8px;
+}
+.venue-card:hover:not(:disabled){transform:rotate(0deg) translateY(-4px)}
+.venue-card:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed}
+.venue-card h3{font-family:var(--hand);font-size:22px;margin:0;color:var(--sharpie);line-height:1.05}
+.venue-card .rules{font-family:var(--clerk);font-size:10px;color:#5f5748;line-height:1.6}
+.venue-card .cost{
+  position:absolute;right:-8px;top:-10px;background:var(--signal);color:#2a1d10;
+  font-family:var(--hand);font-size:17px;padding:2px 8px;transform:rotate(6deg);
+  box-shadow:1px 2px 0 rgba(0,0,0,.35);
+}
+.venue-card .staple{position:absolute;left:50%;top:4px;width:10px;height:3px;background:#8f8878;transform:translateX(-50%)}
+
+/* ---------- right column panels ---------- */
+.panel{background:var(--paper);border:1px solid #c3b79c;box-shadow:1px 2px 0 rgba(0,0,0,.12)}
+.panel > h4{
+  margin:0;padding:5px 8px;font-family:var(--clerk);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;background:var(--asphalt);color:var(--newsprint);font-weight:400;
+  display:flex;justify-content:space-between;
+}
+.panel .body{padding:8px}
+.card-therese{position:relative}
+.card-therese .nm{font-family:var(--hand);font-size:23px;color:var(--sharpie);line-height:1}
+.card-therese .bg{font-family:var(--clerk);font-size:9.5px;letter-spacing:.05em;color:#6d6455;text-transform:uppercase;margin-top:2px}
+.cashline{font-family:var(--hand);font-size:32px;color:var(--cashbox);line-height:1;margin:8px 0 2px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.stat{background:#fffdf5;border:1px solid #d8ccb2;padding:4px;text-align:center}
+.stat u{display:block;font-family:var(--clerk);font-size:8.5px;letter-spacing:.1em;color:#7a7160;text-decoration:none}
+.stat b{font-family:var(--hand);font-size:19px;color:var(--sharpie)}
+.rowline{display:flex;justify-content:space-between;font-family:var(--clerk);font-size:10.5px;padding:2px 0;border-bottom:1px dotted #cdc2a8}
+.rowline:last-child{border-bottom:0}
+.rowline .warn{color:#a33a25;font-weight:700}
+.trunkbar{height:10px;background:#e2d8c0;border:1px solid #c0b39a;margin-top:4px}
+.trunkbar i{display:block;height:100%;background:var(--cardboard)}
+.trunkbar i.full{background:var(--signal)}
+
+#log{flex:1;min-height:120px}
+#log .body{max-height:none;overflow:auto;font-family:var(--ledger);font-size:11.5px;line-height:1.5}
+.logline{padding:3px 0;border-bottom:1px dotted #d5caaf}
+.logline .t{font-family:var(--clerk);font-size:8.5px;color:#8b8271;letter-spacing:.06em;margin-right:5px}
+.logline.good{color:#215c42}
+.logline.bad{color:#8e2f22}
+.logline.roll{font-family:var(--clerk);font-size:10px;color:#4d5c7a;background:#f0f2f7;padding:3px 5px}
+.logline.big{font-family:var(--hand);font-size:15px;color:var(--signal)}
+
+/* ---------- the loupe ---------- */
+#loupe-dock{display:flex;align-items:center;gap:10px}
+#loupe{
+  width:64px;height:64px;position:relative;cursor:grab;touch-action:none;
+  filter:drop-shadow(2px 3px 3px rgba(0,0,0,.6));
+  transition:transform calc(.14s*var(--anim));
+}
+#loupe:hover{transform:scale(1.06) rotate(-6deg)}
+#loupe.dragging{cursor:grabbing;opacity:.28}
+#loupe.spent{opacity:.3;cursor:not-allowed;filter:grayscale(1)}
+#loupe-dock .cap{font-family:var(--clerk);font-size:9px;color:#b0a795;letter-spacing:.09em;line-height:1.5}
+#loupe-dock .cap b{color:var(--signal);font-size:13px;font-family:var(--hand)}
+#prompt{
+  font-family:var(--hand);font-size:19px;color:var(--newsprint);text-align:center;
+  text-shadow:1px 1px 0 rgba(0,0,0,.6);
+}
+#prompt em{color:var(--signal);font-style:normal}
+
+#lens{
+  position:fixed;width:156px;height:156px;border-radius:50%;
+  pointer-events:none;z-index:900;overflow:hidden;
+  border:7px solid #b98b3e;
+  box-shadow:0 0 0 3px #6d4f20, 0 14px 30px rgba(0,0,0,.6), inset 0 0 24px rgba(0,0,0,.4);
+  background:#f7f2e2;
+  display:none;
+}
+#lens.on{display:block}
+#lens::after{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
+             radial-gradient(circle at 70% 78%,rgba(0,0,0,.18),transparent 55%);
+}
+#lens-inner{position:absolute;left:0;top:0;transform-origin:0 0}
+#lens .empty{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--clerk);font-size:9px;color:#8b8271;text-align:center;padding:20px;
+}
+.lens-clone{position:relative;transform:none!important;box-shadow:none!important}
+.grain{position:absolute;inset:0;pointer-events:none;font-family:var(--clerk);color:#4a4235}
+.grain .gl{
+  position:absolute;font-size:4.4px;letter-spacing:.02em;line-height:1.35;
+  background:rgba(255,253,244,.72);padding:1px 2px;border-left:1px solid var(--signal);
+  max-width:74%;
+}
+.grain .stamp{
+  position:absolute;right:8px;bottom:26px;font-size:5px;letter-spacing:.12em;
+  color:#5a5040;border:.4px solid #9a8f78;padding:1px 3px;transform:rotate(-3deg);
+  background:rgba(240,235,220,.75);
+}
+.grain .fissure{position:absolute;height:.5px;background:linear-gradient(90deg,transparent,#8b6a4a,transparent)}
+.grain .weave{position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(28deg,rgba(120,100,70,.18) 0 .5px,transparent .5px 3px),
+             repeating-linear-gradient(-28deg,rgba(120,100,70,.12) 0 .5px,transparent .5px 4px);}
+
+/* ---------- modal (Therese's side) ---------- */
+#modal-root:empty{display:none}
+.scrim{
+  position:fixed;inset:0;background:rgba(20,18,15,.72);z-index:800;
+  display:grid;place-items:center;padding:22px;overflow:auto;
+}
+.sheet{
+  background:var(--paper);border:2px solid var(--asphalt);max-width:620px;width:100%;
+  box-shadow:8px 10px 0 rgba(0,0,0,.5);
+}
+.sheet > header{
+  background:var(--asphalt);color:var(--newsprint);padding:7px 12px;
+  font-family:var(--clerk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.sheet .body{padding:14px}
+.sheet .foot{padding:10px 14px;border-top:1px solid #cdc2a8;display:flex;gap:8px;justify-content:flex-end;background:#efe9d8}
+.haggle-list{max-height:190px;overflow:auto;border:1px solid #cdc2a8;background:#fffdf5}
+.haggle-list label{
+  display:flex;gap:8px;align-items:center;padding:5px 8px;font-family:var(--clerk);font-size:11px;
+  border-bottom:1px dotted #ddd2b8;cursor:pointer;
+}
+.haggle-list label:hover{background:#f7f1de}
+.haggle-list .ask{margin-left:auto;font-family:var(--hand);font-size:16px;color:var(--sharpie)}
+.exchange{background:#fffdf5;border:1px dashed #b9ad93;padding:8px;margin-top:10px;
+  font-family:var(--ledger);font-size:11.5px;max-height:130px;overflow:auto}
+.exchange .r{font-family:var(--clerk);font-size:10px;color:#4d5c7a}
+.offerbar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.offerbar input{
+  font-family:var(--hand);font-size:22px;width:120px;padding:2px 8px;
+  border:1px solid #b6aa8f;background:#fffdf5;color:var(--sharpie);
+}
+.patience{display:flex;gap:3px}
+.patience i{width:13px;height:13px;border-radius:50%;background:#d8ccb2;border:1px solid #b6aa8f}
+.patience i.on{background:var(--cashbox)}
+
+/* ---------- BidBarn: a worse era of the internet ---------- */
+.bidbarn{
+  font-family:var(--clerk);background:#fff;color:#000;border:2px outset #ccc;
+  max-width:680px;width:100%;box-shadow:8px 10px 0 rgba(0,0,0,.55);
+}
+.bidbarn .bb-head{
+  background:linear-gradient(180deg,#000080,#000050);color:#fff;padding:5px 8px;
+  display:flex;align-items:center;gap:8px;border-bottom:2px solid #999;
+}
+.bidbarn .bb-logo{font-family:"Times New Roman",Times,serif;font-size:22px;font-weight:bold;font-style:italic;color:#FFFF00}
+.bidbarn .bb-tag{font-size:10px;color:#c9d4ff}
+.bidbarn .bb-nav{background:#C0C0C0;border-bottom:1px solid #808080;padding:3px 6px;font-size:10px}
+.bidbarn .bb-nav a{color:#000080;text-decoration:underline;margin-right:10px}
+.bidbarn .bb-body{padding:10px;font-size:11px;background:#fff}
+.bidbarn h3{font-family:"Times New Roman",Times,serif;font-size:16px;margin:0 0 6px;color:#000080;border-bottom:1px solid #000080}
+.bidbarn table{border-collapse:collapse;width:100%;font-size:11px;margin-bottom:8px}
+.bidbarn td,.bidbarn th{border:1px solid #999;padding:3px 5px;vertical-align:top}
+.bidbarn th{background:#C0C0C0;text-align:left;font-weight:bold;width:118px}
+.bidbarn .kw{display:flex;flex-wrap:wrap;gap:4px}
+.bidbarn .kw button{
+  font-family:var(--clerk);font-size:10px;background:#E8E8E8;border:2px outset #ddd;
+  padding:2px 6px;color:#000;
+}
+.bidbarn .kw button[aria-pressed="true"]{background:#FFFF99;border-style:inset;font-weight:bold}
+.bidbarn .kw button:disabled{opacity:.45}
+.bidbarn select,.bidbarn input[type=number],.bidbarn input[type=text]{
+  font-family:var(--clerk);font-size:11px;border:2px inset #ddd;padding:1px 3px;background:#fff;
+}
+.bidbarn .bb-btn{
+  font-family:var(--clerk);font-size:11px;font-weight:bold;background:#E8E8E8;
+  border:2px outset #ddd;padding:3px 12px;color:#000;
+}
+.bidbarn .bb-btn:hover:not(:disabled){background:#f5f5f5}
+.bidbarn .bb-btn:active:not(:disabled){border-style:inset}
+.bidbarn .bb-btn.go{background:#FFFF99}
+.bidbarn .bb-foot{background:#C0C0C0;border-top:1px solid #808080;padding:4px 8px;font-size:9px;color:#333}
+.bidbarn .blink{color:#CC0000;font-weight:bold}
+.bidbarn .note{background:#FFFFCC;border:1px solid #CCCC66;padding:4px 6px;font-size:10px;margin-bottom:8px}
+.bidbarn .hr{border-top:1px solid #999;margin:6px 0}
+
+/* listings panel in the sidebar borrows BidBarn's clerical ugliness */
+.listing{border:1px solid #999;background:#fff;font-family:var(--clerk);font-size:10px;margin-bottom:6px}
+.listing .lt{background:#C0C0C0;padding:2px 5px;font-weight:bold;display:flex;justify-content:space-between;gap:6px}
+.listing .lb{padding:4px 5px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.listing .num{color:#000080;font-weight:bold}
+.listing.dead{opacity:.65}
+.listing .bar{grid-column:1/3;height:6px;background:#eee;border:1px solid #bbb}
+.listing .bar i{display:block;height:100%;background:#000080}
+
+/* ---------- evening bench ---------- */
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px}
+.bench-card{
+  background:var(--paper);border:1px solid #cbbfa4;padding:10px;display:flex;flex-direction:column;gap:6px;
+  box-shadow:2px 3px 0 rgba(0,0,0,.25);position:relative;min-height:150px;
+}
+.bench-card.shop{background:#efe6cf}
+.bench-card .cond{font-family:var(--hand);font-size:15px;color:var(--sharpie)}
+.evening-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+@media(max-width:1180px){.evening-cols{grid-template-columns:1fr}}
+.closings{background:#fffdf5;border:2px solid var(--cashbox);padding:10px}
+.closings h4{margin:0 0 6px;font-family:var(--clerk);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cashbox)}
+.closings .row{font-family:var(--clerk);font-size:11px;border-bottom:1px dotted #cdc2a8;padding:3px 0}
+.actions-left{font-family:var(--clerk);font-size:10px;color:#c8c0b0;letter-spacing:.08em}
+
+/* ---------- creation screen ---------- */
+.create-wrap{max-width:1040px;margin:0 auto}
+.bg-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:14px;margin:16px 0}
+.bg-card{
+  background:var(--paper);border:1px solid #b6aa8f;padding:14px;text-align:left;
+  box-shadow:3px 5px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px;
+  transition:transform calc(.14s*var(--anim));
+}
+.bg-card:hover{transform:translateY(-4px)}
+.bg-card[aria-pressed="true"]{outline:4px solid var(--signal);outline-offset:2px}
+.bg-card h3{margin:0;font-family:var(--hand);font-size:21px;color:var(--sharpie);line-height:1.05}
+.bg-card .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+.bg-card .perk{font-family:var(--clerk);font-size:10px;line-height:1.55;color:#5f5748;border-top:1px dotted #c3b79c;padding-top:6px}
+.mission{
+  font-family:var(--hand);font-size:20px;color:var(--newsprint);text-align:center;
+  background:rgba(0,0,0,.3);border-left:5px solid var(--signal);padding:12px 16px;line-height:1.35;
+}
+.namefield{font-family:var(--hand);font-size:26px;padding:4px 12px;border:2px solid var(--cardboard);
+  background:var(--paper);color:var(--sharpie);width:280px}
+
+/* ---------- storage auction ---------- */
+.storage{
+  background:linear-gradient(180deg,#6b6357,#4a443b);border:6px solid #33302a;padding:18px;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6);
+}
+.storage .door{
+  background:repeating-linear-gradient(180deg,#8d8679 0 14px,#7a7466 14px 16px);
+  border:3px solid #3b3830;padding:14px;
+}
+.glimpse{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0}
+.glimpse .box{
+  background:#c3b79c;border:1px solid #8d7450;padding:12px;text-align:center;
+  font-family:var(--clerk);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+}
+.glimpse .box .g{font-size:30px;display:block}
+.glimpse .box.dark{background:#5a5348;color:#9c948a;border-color:#3b3830}
+.bidders{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-family:var(--clerk);font-size:10px;color:#e6dfd0}
+.bidders span{background:rgba(0,0,0,.35);padding:4px 8px;border:1px solid #33302a}
+
+/* ---------- endings ---------- */
+.summary{max-width:640px;margin:0 auto;background:var(--paper);border:2px solid var(--asphalt);padding:20px;
+  box-shadow:8px 10px 0 rgba(0,0,0,.5)}
+.summary h2{font-family:var(--hand);font-size:34px;margin:0 0 4px;color:var(--sharpie);line-height:1.05}
+.summary .rank{font-family:var(--clerk);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--signal)}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-family:var(--clerk);font-size:11.5px;margin:14px 0}
+.summary dt{color:#6d6455}
+.summary dd{margin:0;font-weight:bold;text-align:right}
+
+@media(max-width:900px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto}
+  #stage{grid-column:1}
+  #side{grid-column:1;border-left:0;border-top:4px solid var(--cardboard);max-height:40vh}
+  #bottombar{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header id="topbar">
+    <div class="brand">Thrifty <span>Therese</span></div>
+    <div class="tick" id="tickline">A FOLDING TABLE, A LOUPE, AND THIRTY DAYS</div>
+    <div class="spacer"></div>
+    <div class="goalbar" title="Progress to the $2,000 coffee can"><i id="goalfill"></i><b id="goaltext"></b></div>
+  </header>
+
+  <main id="stage" aria-live="polite"></main>
+
+  <aside id="side"></aside>
+
+  <footer id="bottombar">
+    <div id="loupe-dock">
+      <div id="loupe" role="button" tabindex="0" aria-label="Jeweler's loupe — drag onto an item to inspect it">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <defs>
+            <radialGradient id="gl" cx="35%" cy="30%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+              <stop offset="55%" stop-color="#dfe9e4" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#9fb0a8" stop-opacity=".65"/>
+            </radialGradient>
+            <linearGradient id="br" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e6c07a"/><stop offset="50%" stop-color="#b98b3e"/>
+              <stop offset="100%" stop-color="#7d5a20"/>
+            </linearGradient>
+          </defs>
+          <rect x="41" y="41" width="9" height="21" rx="4" transform="rotate(-45 45 51)" fill="url(#br)" stroke="#5c4118"/>
+          <circle cx="26" cy="26" r="19" fill="url(#gl)" stroke="url(#br)" stroke-width="5"/>
+          <circle cx="26" cy="26" r="19" fill="none" stroke="#5c4118" stroke-width="1"/>
+          <path d="M14 20 Q22 10 34 14" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="cap">LOUPE<br><b id="inspects">—</b></div>
+    </div>
+    <div id="prompt">&nbsp;</div>
+    <div id="advance-slot"></div>
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div id="lens" aria-hidden="true"><div id="lens-inner"></div></div>
+
+<script>
+"use strict";
+/* ================================================================
+   THRIFTY THERESE — CC
+   Single file. Vanilla JS. No storage, no network, no libraries.
+
+   Reading order:
+     1. CONFIG            — every balance number, nothing else
+     2. DATA TABLES       — CATEGORIES, FLAWS, ITEM_TEMPLATES, BACKGROUNDS,
+                            VENUES, KEYWORD_NOISE, EVENTS
+     3. RULES             — pure-ish functions: generateItem, appraise,
+                            resolveHaggle, computeInterest, closeAuction
+     4. STATE + PHASES    — one state object, explicit phase machine
+     5. RENDER            — a single render() that redraws from state
+     6. ACTIONS           — every data-act handler
+     7. LOUPE             — the drag/magnify/reveal interaction
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   1. CONFIG — tune the whole game from here. No logic lives below
+   a number; every rule reads from this object.
+   --------------------------------------------------------------- */
+const CONFIG = {
+  TOTAL_DAYS: 30,
+  GOAL_CASH: 2000,
+
+  RENT: 125,
+  RENT_DAYS: [7, 14, 21, 28],
+  RENT_MISSES_ALLOWED: 1,          // first miss warns, second ends the run
+
+  VISITS_PER_DAY: 2,
+  INSPECTS_BASE: 3,                // + Eye
+  EVENING_ACTIONS: 3,
+
+  // Appraisal band as a fraction of the estimate's center, by Eye
+  EYE_BANDS: { 1: 0.70, 2: 0.45, 3: 0.28, 4: 0.16, 5: 0.08 },
+  MISREAD_CHANCE: { 1: 0.20, 2: 0.20, 3: 0.10, 4: 0, 5: 0 },
+
+  // Roughly 45% of a table is a real deal; the other 55% is priced
+  // at or above what it's actually worth.
+  DEAL_RATE: 0.45,
+  DUD_MARKUP: [1.08, 2.60],
+  FLOOR_RANGE: [0.40, 0.70],       // hidden floor as a fraction of asking
+  HAGGLE_DC: { within10: 8, within25: 13, within40: 18 },
+  BUNDLE_DC_MOD: -4,
+  PATIENCE_DEFAULT: 3,
+
+  // BidBarn
+  FEE_PCT: 0.13,
+  FEE_PCT_POWER: 0.09,
+  LISTING_FEE: 0.35,
+  RELIST_FEE: 0.35,
+  KEYWORD_HIT: 8,
+  KEYWORD_MISS: 6,              // subtracted, per the formula
+  KEYWORDS_PICKED: 3,
+  CATEGORY_RIGHT: 10,
+  CATEGORY_WRONG: -25,
+  PHOTO_SNAP: 0,
+  PHOTO_STAGED: 12,
+  LIGHTBOX_COST: 60,
+  LIGHTBOX_STAGED: 20,
+  DURATION_BONUS: { 3: 0, 5: 6, 7: 12 },
+  SHIPPING_FREE_BONUS: 10,
+  CONDITION_MOD: { Mint: 15, Good: 5, Fair: -5, Poor: -20 },
+  START_PRICE_WEIGHT: 25,
+  INTEREST_NOISE: 10,
+  INTEREST_FLOOR: 15,
+  PRICE_BASE: 0.55,
+  PRICE_DIVISOR: 200,
+  BIN_EARLY_CLOSE_CHANCE: 0.45,
+  DISCLOSE_PENALTY: -10,
+  RETURN_CHANCE: 0.60,
+  RETURN_DELAY: 3,
+  RATING_START: 100,
+  RATING_HIT: 5,
+  RATING_THRESHOLD: 90,
+  RATING_PENALTY: 15,
+  SHIP_COST: { light: 6, medium: 12, heavy: 22 },
+
+  // Shop bench
+  CLEAN_FAIL_CHANCE: 0.20,
+  CLEAN_SAFE_EYE: 3,
+  REPAIR_COST_PCT: 0.15,
+  REPAIR_DAYS: 2,
+  LOT_MULTIPLIER: 0.70,
+  LOT_MIN_ITEMS: 3,
+
+  // The White Whale
+  WHALE_VALUE: [600, 1200],
+  WHALE_EARLIEST_DAY: 8,
+  WHALE_FORCE_DAY: 24,
+  WHALE_CHANCE: 0.28,
+  WHALE_ASK: [3, 14],
+
+  // Storage unit auctions
+  STORAGE_ENTRY: 25,
+  STORAGE_LOT_SIZE: 5,
+  STORAGE_GLIMPSE: 2,
+  STORAGE_BIDDERS: 3,
+  STORAGE_CAP_RANGE: [0.30, 0.70]
+};
+
+/* ---------------------------------------------------------------
+   2. DATA TABLES
+   --------------------------------------------------------------- */
+
+// Nine categories. `demand` is the base BidBarn interest; events drift it.
+// EXTENSION POINT: new categories — add here, then give templates a matching `cat`.
+const CATEGORIES = {
+  "Jewelry":          { glyph: "\u{1F48D}", demand: 42 },
+  "Watches":          { glyph: "\u{231A}",  demand: 38 },
+  "Pottery & Glass":  { glyph: "\u{1F3FA}", demand: 30 },
+  "Vintage Clothing": { glyph: "\u{1F9E5}", demand: 33 },
+  "Toys":             { glyph: "\u{1F9F8}", demand: 36 },
+  "Electronics":      { glyph: "\u{1F4FB}", demand: 28 },
+  "Books & Vinyl":    { glyph: "\u{1F4DA}", demand: 25 },
+  "Tools":            { glyph: "\u{1F527}", demand: 27 },
+  "Art":              { glyph: "\u{1F5BC}", demand: 24 }
+};
+const CATEGORY_NAMES = Object.keys(CATEGORIES);
+
+// EXTENSION POINT: new flaws — append one object. `mult` hits true value.
+const FLAWS = [
+  { id: "crack",  name: "hairline crack",  mult: 0.63, tell: "a hairline runs up from the base and stops, thank God, at the shoulder" },
+  { id: "chip",   name: "chip",            mult: 0.69, tell: "a chip on the underside rim, fresh enough to be pale" },
+  { id: "missing",name: "missing piece",   mult: 0.58, tell: "a socket where something used to sit; the glue is yellowed" },
+  { id: "dead",   name: "non-working",     mult: 0.40, tell: "the mechanism turns and turns and never catches" },
+  { id: "repair", name: "repaired",        mult: 0.81, tell: "a bead of old solder, gray against the yellow, done by somebody in a hurry" },
+  { id: "odor",   name: "odor",            mult: 0.86, tell: "basement, and under the basement, cigarettes" },
+  { id: "water",  name: "water damage",    mult: 0.58, tell: "a tideline, faint and brown, that goes all the way around" }
+];
+const FLAW_BY_ID = Object.fromEntries(FLAWS.map(f => [f.id, f]));
+
+const CONDITIONS = ["Poor", "Fair", "Good", "Mint"];
+const CONDITION_MULT = { Poor: 0.50, Fair: 0.78, Good: 1.00, Mint: 1.25 };
+
+const AUTH_TYPES = ["genuine", "plated", "reproduction", "fake"];
+const AUTH_MULT  = { genuine: 1.00, plated: 0.48, reproduction: 0.32, fake: 0.18 };
+const AUTH_TELL  = {
+  genuine: "wear sits exactly where wear should sit, and nowhere else",
+  plated:  "a warm brassy bloom at the high points where the plate gave up",
+  reproduction: "the casting seam is too crisp; nothing has ever been carried in a pocket",
+  fake: "the stamp is soft, struck twice, and a degree off square"
+};
+
+/* ITEM_TEMPLATES — 43 concrete things.
+   EXTENSION POINT: new item templates — append ONE object to this array.
+   Nothing else in the file needs editing.
+     name  : what it says on the tag
+     cat   : must be a key of CATEGORIES
+     base  : [low, high] dollars of honest value before condition/auth/flaws
+     wt    : shipping weight class — light | medium | heavy
+     flaw  : chance the thing is hiding something
+     fake  : chance it isn't what it says it is
+     alt   : the flavors of "not genuine" this category actually produces
+     marks : possible maker's marks; omit for unmarked goods
+     grain : what the loupe sees — two or three lines of surface truth
+     dull  : true if it's plausible camouflage for the White Whale
+*/
+const ITEM_TEMPLATES = [
+  // ---- Jewelry ----
+  { name:"14k rope chain", cat:"Jewelry", base:[108,390], wt:"light", flaw:.28, fake:.45, alt:["plated","plated","fake"],
+    marks:["14K ITALY","585","14K NR"], grain:["links twist true, no kinks, no stretch at the clasp","a spring ring worn thin on one side"] },
+  { name:"squash blossom necklace, turquoise", cat:"Jewelry", base:[144,600], wt:"light", flaw:.30, fake:.40, alt:["reproduction","reproduction","fake"],
+    marks:["STERLING","hand-stamped shop mark","no mark, just a thumbprint in the solder"], grain:["stone matrix runs in webs, not dots","file marks under the bezels, all going the same way"] },
+  { name:"Victorian mourning brooch, jet", cat:"Jewelry", base:[36,165], wt:"light", flaw:.40, fake:.35, alt:["reproduction","fake"],
+    marks:["C-clasp, no safety"], grain:["a woven hair panel behind glass, still tight","the pin is hand-drawn, tapering all the way"] },
+  { name:"sterling charm bracelet", cat:"Jewelry", base:[48,195], wt:"light", flaw:.25, fake:.30, alt:["plated","reproduction"],
+    marks:["STERLING","925"], grain:["nineteen charms, four of them soldered on crooked","the safety chain was replaced with a paperclip once"] },
+  { name:"cocktail ring, blue stone", cat:"Jewelry", base:[18,135], wt:"light", flaw:.30, fake:.60, alt:["plated","fake","reproduction"],
+    marks:["18K HGE","no mark"], grain:["a bubble in the stone, round as a period","prongs pushed down flat by somebody's pliers"], dull:true },
+  { name:"seed pearl strand", cat:"Jewelry", base:[24,180], wt:"light", flaw:.35, fake:.55, alt:["fake","reproduction"],
+    marks:["14K clasp","gilt clasp"], grain:["the drill holes are ragged, not glassy","knots between every pearl, hand-tied, one gone gray"] },
+
+  // ---- Watches ----
+  { name:"hand-wind wristwatch, gold-filled", cat:"Watches", base:[30,210], wt:"light", flaw:.45, fake:.30, alt:["plated","reproduction"],
+    marks:["17 JEWELS","10K RGP","SWISS"], grain:["the crown pulls with a click you can feel in your teeth","brassing at four o'clock on the case back"] },
+  { name:"diver's watch, automatic", cat:"Watches", base:[72,480], wt:"light", flaw:.40, fake:.45, alt:["reproduction","fake"],
+    marks:["200M","AUTOMATIC","no mark under the lug"], grain:["the bezel clicks in one direction only, sixty of them","crystal's got a scratch shaped like a comma"] },
+  { name:"railroad pocket watch", cat:"Watches", base:[96,570], wt:"light", flaw:.42, fake:.28, alt:["reproduction","fake"],
+    marks:["21 JEWELS ADJUSTED","serial in the movement"], grain:["damascened plates under the dust, still bright","a scratch record inside the case back: four dates, four hands"] },
+  { name:"tank-style ladies watch", cat:"Watches", base:[24,225], wt:"light", flaw:.45, fake:.55, alt:["plated","fake"],
+    marks:["SWISS MADE","BASE METAL BEZEL"], grain:["dial's gone the color of weak tea, evenly, which is the good way","the strap is not original and never was"], dull:true },
+
+  // ---- Pottery & Glass ----
+  { name:"signed studio pottery vase", cat:"Pottery & Glass", base:[36,330], wt:"medium", flaw:.35, fake:.20, alt:["reproduction"],
+    marks:["incised initials + year","a chop mark, pressed deep"], grain:["throwing rings spiral up the inside, fingertip-wide","glaze pools blue where it ran and stopped"], dull:true },
+  { name:"atomic-era dinnerware set", cat:"Pottery & Glass", base:[30,240], wt:"heavy", flaw:.40, fake:.15, alt:["reproduction"],
+    marks:["backstamp, half worn off","OVENPROOF U.S.A."], grain:["knife-scarring across two of the plates, silver-gray","the boomerang pattern is hand-applied and drifts"] },
+  { name:"mid-century milk glass bowls", cat:"Pottery & Glass", base:[10,68], wt:"medium", flaw:.30, fake:.20, alt:["reproduction"],
+    marks:["a raised number in the base"], grain:["mold seams you can catch a fingernail on","one rim has a flea bite, the size of a grain of salt"], dull:true },
+  { name:"carnival glass compote", cat:"Pottery & Glass", base:[14,105], wt:"medium", flaw:.35, fake:.40, alt:["reproduction","reproduction","fake"],
+    marks:["no mark","a faint pontil ring"], grain:["the iridescence goes purple at the ruffle and stops dead","three feet, and one of them is a hair short"] },
+  { name:"stoneware crock, 4 gallon", cat:"Pottery & Glass", base:[42,270], wt:"heavy", flaw:.45, fake:.20, alt:["reproduction"],
+    marks:["cobalt hand-drawn number","an oval stamp, blurred"], grain:["salt glaze pebbled like orange peel","a hairline you only find by running a wet thumb down it"] },
+  { name:"art glass paperweight", cat:"Pottery & Glass", base:[12,180], wt:"light", flaw:.20, fake:.45, alt:["reproduction","fake"],
+    marks:["a signature cane in the base","ground and polished pontil"], grain:["controlled bubbles in a ring, evenly spaced, which takes doing","the base is ground flat and frosted, not fire-polished"], dull:true },
+
+  // ---- Vintage Clothing ----
+  { name:"leather flight jacket", cat:"Vintage Clothing", base:[54,390], wt:"medium", flaw:.45, fake:.35, alt:["reproduction","fake"],
+    marks:["contract label, faded","a size stencil inside the collar"], grain:["the knit cuffs have gone slack and one is darned","seam stitching is chain, eight to the inch"] },
+  { name:"beaded evening bag", cat:"Vintage Clothing", base:[14,120], wt:"light", flaw:.40, fake:.25, alt:["reproduction"],
+    marks:["a tiny metal tag in the lining"], grain:["beads strung on silk thread, and silk thread rots","the frame kisses shut with a sound like a latch"], dull:true },
+  { name:"western pearl-snap shirt", cat:"Vintage Clothing", base:[10,82], wt:"light", flaw:.35, fake:.20, alt:["reproduction"],
+    marks:["union label","a woven size tag, single stitch"], grain:["smile pockets piped in white, still sharp","one snap has been replaced and doesn't match"] },
+  { name:"wool overcoat, union label", cat:"Vintage Clothing", base:[18,142], wt:"heavy", flaw:.45, fake:.15, alt:["reproduction"],
+    marks:["ILGWU label","a tailor's chalk mark inside the vent"], grain:["moth has been at the left shoulder, three small windows","hand-felled lining, tiny stitches, somebody cared"] },
+  { name:"cowboy boots, exotic leather", cat:"Vintage Clothing", base:[30,270], wt:"medium", flaw:.50, fake:.45, alt:["reproduction","fake"],
+    marks:["a maker's stamp inside the shaft"], grain:["the scale pattern doesn't repeat, which is the tell","heels worn to the nail on the outside edge, both"] },
+
+  // ---- Toys ----
+  { name:"tin wind-up robot", cat:"Toys", base:[48,450], wt:"light", flaw:.50, fake:.40, alt:["reproduction","fake"],
+    marks:["MADE IN JAPAN, litho'd on the foot"], grain:["litho colors sit in register, no ghosting","tabs on the back are original bends, never twisted twice"] },
+  { name:"cast metal farm tractor", cat:"Toys", base:[18,165], wt:"medium", flaw:.45, fake:.35, alt:["reproduction","fake"],
+    marks:["a raised number under the seat"], grain:["paint loss on the fenders down to gray metal, not primer","the casting is sharp; repros go soft at the grille"] },
+  { name:"board game, complete", cat:"Toys", base:[7,90], wt:"medium", flaw:.45, fake:.10, alt:["reproduction"],
+    marks:["a price stamped on the box corner: $2.98"], grain:["the box corners are split but the tray is uncrushed","someone wrote scores on the rules sheet in pencil, 1974"] },
+  { name:"porcelain doll, jointed", cat:"Toys", base:[12,210], wt:"medium", flaw:.50, fake:.50, alt:["reproduction","reproduction","fake"],
+    marks:["an incised mold number on the nape"], grain:["the eyes are set in plaster and one has slipped","body is composition and the fingers are chipped white"] },
+  { name:"action figure, carded", cat:"Toys", base:[10,270], wt:"light", flaw:.30, fake:.45, alt:["reproduction","fake"],
+    marks:["a copyright line, tiny, at the card's foot"], grain:["bubble is yellowed on the sun side only","the card back's colors are too saturated for its age"], dull:true },
+
+  // ---- Electronics ----
+  { name:"reel-to-reel tape deck", cat:"Electronics", base:[48,360], wt:"heavy", flaw:.60, fake:.10, alt:["reproduction"],
+    marks:["a serial plate, riveted"], grain:["belts have gone to tar; you can smell it","heads show a wear line, even, dead center"] },
+  { name:"portable typewriter", cat:"Electronics", base:[24,195], wt:"heavy", flaw:.50, fake:.15, alt:["reproduction"],
+    marks:["a decal, gold, mostly gone"], grain:["the ribbon is dry but the escapement steps clean","case latch is broken and held with a bootlace"] },
+  { name:"tube amplifier chassis", cat:"Electronics", base:[60,480], wt:"heavy", flaw:.55, fake:.15, alt:["reproduction"],
+    marks:["output transformer stamped with a date code"], grain:["caps are original and one has bulged its end","solder joints are all factory except two, which aren't"] },
+  { name:"handheld game, boxed", cat:"Electronics", base:[12,225], wt:"light", flaw:.45, fake:.30, alt:["reproduction","fake"],
+    marks:["a model number on the back"], grain:["battery door still present, contacts green but scrapeable","screen has one dead segment in the corner"], dull:true },
+  { name:"rotary desk telephone", cat:"Electronics", base:[10,90], wt:"medium", flaw:.40, fake:.25, alt:["reproduction"],
+    marks:["a date stamped in the base, month and year"], grain:["the dial returns with that governed sigh","cord is cloth and fraying at the strain relief"] },
+
+  // ---- Books & Vinyl ----
+  { name:"jazz LP box set", cat:"Books & Vinyl", base:[18,180], wt:"medium", flaw:.40, fake:.20, alt:["reproduction"],
+    marks:["a deep groove on the label","matrix numbers in the deadwax"], grain:["vinyl is glossy under the light, no cloud","the booklet's staples are rusting into the paper"] },
+  { name:"first-edition novel, jacketed", cat:"Books & Vinyl", base:[24,450], wt:"light", flaw:.45, fake:.35, alt:["reproduction","fake"],
+    marks:["a number line ending in 1","a price, unclipped, at the flap"], grain:["the jacket is not price-clipped, which is most of it","foxing across the fore-edge like weather on a map"] },
+  { name:"regional cookbook, spiral-bound", cat:"Books & Vinyl", base:[4,30], wt:"light", flaw:.35, fake:.05, alt:["reproduction"],
+    marks:["a church name on the cover"], grain:["butter has soaked page 41 translucent","three recipes annotated: 'too much sage'"], dull:true },
+  { name:"stack of soul 45s", cat:"Books & Vinyl", base:[12,135], wt:"light", flaw:.40, fake:.25, alt:["reproduction"],
+    marks:["a radio station stamp on two of them"], grain:["labels drilled through on the promos, a clean hole","one sleeve is a jukebox title strip, still attached"], dull:true },
+
+  // ---- Tools ----
+  { name:"cast iron skillet, no. 8", cat:"Tools", base:[18,135], wt:"medium", flaw:.40, fake:.30, alt:["reproduction","fake"],
+    marks:["a heat ring and a number","a ghost of a maker's script"], grain:["the cooking surface is machined smooth, not pebbled","a warp you can see by rocking it a quarter inch"] },
+  { name:"machinist's toolbox with contents", cat:"Tools", base:[48,390], wt:"heavy", flaw:.45, fake:.15, alt:["reproduction"],
+    marks:["a name scratched inside the lid"], grain:["seven drawers of micrometers, felt-lined, oiled","the bottom drawer holds forty years of nothing"] },
+  { name:"hand plane, corrugated sole", cat:"Tools", base:[24,225], wt:"medium", flaw:.40, fake:.30, alt:["reproduction","fake"],
+    marks:["a cast logo on the lever cap","a patent date behind the frog"], grain:["the iron has an inch of life left above the slot","japanning is ninety percent, which is the whole ballgame"] },
+  { name:"crosscut saw, etched blade", cat:"Tools", base:[12,105], wt:"medium", flaw:.45, fake:.20, alt:["reproduction"],
+    marks:["a wheat-sheaf medallion"], grain:["the etch survives under the rust bloom, readable","teeth have been filed by somebody who knew, and then by somebody who didn't"], dull:true },
+
+  // ---- Art ----
+  { name:"folk art duck decoy", cat:"Art", base:[30,330], wt:"medium", flaw:.40, fake:.45, alt:["reproduction","fake"],
+    marks:["a brand burned into the base","initials in pencil, under the tail"], grain:["shot scars, filled and repainted by the man who used it","the head is a separate block, pinned, not glued"] },
+  { name:"signed lithograph, numbered", cat:"Art", base:[36,420], wt:"medium", flaw:.35, fake:.50, alt:["reproduction","reproduction","fake"],
+    marks:["a pencil signature and 14/150","a blind stamp in the margin"], grain:["under the loupe it's grain, not dots — which settles it","mat burn a quarter inch in from the window, brown"] },
+  { name:"oil landscape, gilt frame", cat:"Art", base:[24,360], wt:"heavy", flaw:.45, fake:.40, alt:["reproduction","fake"],
+    marks:["a signature, lower right, unreadable","a gallery label on the stretcher"], grain:["craquelure runs with the weave, not against it","a stretcher key is missing and the canvas sags left"] },
+  { name:"bronze figure, small", cat:"Art", base:[48,480], wt:"medium", flaw:.30, fake:.55, alt:["reproduction","fake","fake"],
+    marks:["a foundry mark, cold-stamped","a signature cast into the base"], grain:["patina is layered brown to green and doesn't wipe","the base is felted and the felt has never been off"] }
+];
+
+/* BACKGROUNDS — EXTENSION POINT: new backgrounds — append one object.
+   `bonusCats` appraise at Eye+2. */
+const BACKGROUNDS = [
+  { id:"jeweler", name:"Retired Bench Jeweler", cash:150, eye:4, charm:1, trunk:6,
+    bonusCats:["Jewelry","Watches"], feePct:null, listingInterest:0, visits:0,
+    perk:"Jewelry and watches appraise at Eye+2.",
+    flavor:"Forty years at a bench with a light over it. Her hands know the weight of gold before her eyes do." },
+  { id:"daughter", name:"Antique Dealer's Daughter", cash:200, eye:3, charm:2, trunk:6,
+    bonusCats:["Pottery & Glass","Vintage Clothing","Art"], feePct:null, listingInterest:0, visits:0,
+    perk:"Pottery, glass, furniture, and art appraise at Eye+2.",
+    flavor:"Raised under a folding table at a fairgrounds show. She could read a backstamp before she could read." },
+  { id:"power", name:"Ten-Year Power Seller", cash:250, eye:2, charm:2, trunk:8,
+    bonusCats:[], feePct:CONFIG.FEE_PCT_POWER, listingInterest:10, visits:0,
+    perk:"BidBarn fees are 9% instead of 13%; listings draw +10 interest.",
+    flavor:"Ten years of feedback and a shipping station in the dining room. She knows the algorithm's moods." },
+  { id:"cleanout", name:"Estate Cleanout Crew", cash:175, eye:2, charm:3, trunk:10,
+    bonusCats:[], feePct:null, listingInterest:0, visits:1,
+    perk:"Three venue visits per day instead of two.",
+    flavor:"She has carried out a thousand houses. She knows which drawer the good stuff is in, and she knows it fast." }
+];
+
+/* VENUES — EXTENSION POINT: new venue types — append one object here.
+   `price` is the asking-price band as a fraction of true value on the
+   items that are actually deals. `junk` selects a junk rate.  */
+const VENUES = [
+  { id:"yard", name:"Neighborhood yard sale", cost:3, items:6, price:[0.15,0.30], junk:"high",
+    haggle:true, dcMod:-3, patience:3, rule:"Sellers cave fast — haggle DCs −3.",
+    sign:"YARD SALE →", flavor:"Two card tables and a bedsheet on the lawn. Coffee in a thermos." },
+  { id:"rummage", name:"Church rummage sale", cost:4, items:8, price:[0.10,0.25], junk:"high",
+    haggle:true, dcMod:0, patience:3, rule:"Everything's cheap; most of it's nothing.",
+    sign:"RUMMAGE — FELLOWSHIP HALL", flavor:"Folding tables under fluorescent light and the smell of percolator coffee." },
+  { id:"thrift", name:"Thrift store", cost:3, items:8, price:[0.30,0.50], junk:"medium",
+    haggle:false, dcMod:0, patience:0, rule:"No haggling. Tags are tags.",
+    sign:"THRIFT — OPEN", flavor:"Racks squealing on a tile floor. Somebody's radio is on the wrong station." },
+  { id:"flea", name:"Flea market", cost:6, items:9, price:[0.40,0.70], junk:"medium",
+    haggle:true, dcMod:4, patience:2, rule:"Dealers know — haggle DCs +4, Patience 2.",
+    sign:"FLEA MARKET — $1 PARKING", flavor:"Nine rows of dealers who have all read the same price guide." },
+  { id:"estate", name:"Estate sale", cost:8, items:7, price:[0.35,0.60], junk:"low",
+    haggle:true, dcMod:0, patience:3, rule:"Best odds on jewelry, watches, and art.",
+    sign:"ESTATE SALE — NUMBERS AT 7", flavor:"A whole life priced by a company with a laminated sign and a card reader.",
+    weights:{ "Jewelry":3, "Watches":3, "Art":3 } },
+  { id:"storage", name:"Storage unit auction", cost:CONFIG.STORAGE_ENTRY, items:CONFIG.STORAGE_LOT_SIZE, price:[0,0], junk:"veryhigh",
+    haggle:false, dcMod:0, patience:0, blind:true, rule:"Sealed bid on a blind lot of 5. No inspection before buying.",
+    sign:"UNIT 114 — CASH ONLY", flavor:"A roll-up door, a flashlight, and ninety seconds to decide." }
+];
+const JUNK_ODDS = { low:0.12, medium:0.26, high:0.45, veryhigh:0.60 };
+
+// Keyword noise — the words everybody types and nobody means.
+// EXTENSION POINT: keyword pools — the true words come off the item itself.
+const KEYWORD_NOISE = ["L@@K","RARE!!","NO RESERVE","WOW","ESTATE FRESH","VINTAGE?","NICE","MUST SEE","HTF","CLEAN","OLD","NR"];
+
+/* EVENTS — the morning roll.
+   EXTENSION POINT: new events — append ONE object. `w` is its share of the
+   daily roll; `fx(state)` mutates state and returns the line Therese writes. */
+const EVENTS = [
+  { id:"quiet", w:3, name:"A quiet morning",
+    fx:()=>"Nothing on the scanner, nothing in the paper. Just the coffee and the map." },
+  { id:"rival", w:2, name:"The rival",
+    fx:s=>{ s.flags.rivalSkim = true; return "Denny's van was already at the curb. He'll skim the estate sale before I get a number."; } },
+  { id:"return", w:1, name:"A buyer opens a return",
+    fx:s=>{ const c = s.stats.soldNames.length ? pick(s.stats.soldNames) : null;
+            const amt = Math.min(s.therese.cash, ri(18,55));
+            s.therese.cash -= amt; s.therese.rating = Math.max(0, s.therese.rating - 3);
+            return `A buyer opened a case on the ${c || "last thing I shipped"}. −${money(amt)} and a scratch on the record.`; } },
+  { id:"spike", w:3, name:"A category spikes",
+    fx:s=>{ const c = pick(CATEGORY_NAMES); driftDemand(s, c, 20, 4);
+            return `Somebody on television held up ${a(c)} and now everyone wants one. ${c} demand +20 for four days.`; } },
+  { id:"slump", w:2, name:"A category slumps",
+    fx:s=>{ const c = pick(CATEGORY_NAMES); driftDemand(s, c, -15, 3);
+            return `${c} has gone cold on BidBarn. −15 demand for three days. It happens.`; } },
+  { id:"lost", w:1, name:"A package goes missing",
+    fx:s=>{ const amt = Math.min(s.therese.cash, ri(20,60)); s.therese.cash -= amt;
+            return `A box never scanned past Memphis. I refunded it myself. −${money(amt)}.`; } },
+  { id:"haul", w:2, name:"A garage to haul",
+    fx:s=>{ s.therese.cash += 40;
+            const n = Math.min(3, s.therese.trunk - s.inventory.length);
+            for (let i=0;i<n;i++){ const it = generateItem(VENUES[1], { free:true }); it.paid = 0; s.inventory.push(it); }
+            return `The neighbor paid me $40 to empty his garage and three things came home in the trunk${n<3?" (what would fit)":""}.`; } },
+  // Money events never take more than she has — the run ends on the player's
+  // decisions, not on a d20 she never got to answer.
+  { id:"car", w:2, name:"The car",
+    fx:s=>{ const amt = Math.min(s.therese.cash, 85); s.therese.cash -= amt;
+            return `The Buick made a noise on Cedar and stopped making it after ${money(amt)}${amt<85?" and a promise to bring the rest Friday":""}.`; } },
+  { id:"repeat", w:2, name:"A repeat buyer",
+    fx:s=>{ s.flags.repeatBuyer = true;
+            return "Marcy from Dayton wrote asking what else I've got. She always pays over."; } },
+  { id:"gas", w:2, name:"Gas is up",
+    fx:s=>{ s.flags.gasSurcharge = 2; return "Gas jumped nine cents overnight. Everything today costs $2 more to get to."; } },
+  { id:"shopper", w:2, name:"An ad in the shopper",
+    fx:s=>{ s.flags.extraVenue = true; return "There's a fourth sale in the shopper this morning, boxed in with a hand-drawn star."; } },
+  { id:"wrist", w:2, name:"A sore wrist",
+    fx:s=>{ s.flags.inspectPenalty = 1; return "Slept on my hand wrong. One less good look at anything today."; } },
+  { id:"county", w:1, name:"County-wide sale day",
+    fx:s=>{ s.flags.extraVisit = 1; return "It's the county-wide sale. Signs on every pole. One more stop in me today."; } },
+  { id:"glitch", w:2, name:"BidBarn front page",
+    fx:s=>{ s.listings.forEach(l=>{ if(l.status==="active") l.watchers += 5; });
+            s.flags.listingBoost = 4;
+            return "BidBarn put a banner on the front page and everything I've got picked up watchers."; } },
+  { id:"pocket", w:1, name:"Coat pocket money",
+    fx:s=>{ s.therese.cash += 12; return "Twelve dollars in the pocket of a coat I bought in week one. That's the job, sometimes."; } }
+];
+
+/* ---------------------------------------------------------------
+   3. RULES — pure helpers, no DOM
+   --------------------------------------------------------------- */
+const rnd = (a,b) => a + Math.random()*(b-a);
+const ri  = (a,b) => Math.floor(rnd(a,b+1));
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const d20 = () => ri(1,20);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const money = n => (n<0?"−$":"$") + Math.abs(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");
+const a = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w.toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let UID = 1;
+
+function weightedPick(list, weightFn){
+  const total = list.reduce((s,x)=>s+weightFn(x),0);
+  let r = Math.random()*total;
+  for (const x of list){ r -= weightFn(x); if (r<=0) return x; }
+  return list[list.length-1];
+}
+
+function driftDemand(s, cat, amount, days){
+  s.flags.drift.push({ cat, amount, until: s.day + days });
+}
+function demandFor(cat){
+  let d = CATEGORIES[cat].demand;
+  state.flags.drift.forEach(x => { if (x.cat === cat && state.day <= x.until) d += x.amount; });
+  return d;
+}
+
+/* generateItem — the whole appraisal fiction in one place.
+   Returns an item whose trueValue is never rendered until revealed. */
+function generateItem(venue, opts = {}){
+  const tpl = opts.template || (venue.weights
+      ? weightedPick(ITEM_TEMPLATES, t => venue.weights[t.cat] || 1)
+      : pick(ITEM_TEMPLATES));
+  const junkChance = JUNK_ODDS[venue.junk] ?? 0.35;
+  const junky = opts.junky ?? (Math.random() < junkChance);
+
+  let base = junky ? tpl.base[0] * rnd(0.30, 0.95) : rnd(tpl.base[0], tpl.base[1]);
+
+  const condition = junky
+    ? pick(["Poor","Poor","Fair"])
+    : weightedPick(CONDITIONS, c => ({Poor:1, Fair:3, Good:4, Mint:1.4})[c]);
+
+  let auth = "genuine";
+  if (Math.random() < tpl.fake) auth = pick(tpl.alt || ["reproduction","fake"]);
+
+  const flaws = [];
+  if (Math.random() < (junky ? tpl.flaw + 0.25 : tpl.flaw)) flaws.push(pick(FLAWS).id);
+  if (junky && Math.random() < 0.20) {
+    const second = pick(FLAWS).id;
+    if (!flaws.includes(second)) flaws.push(second);
+  }
+
+  let trueValue = base * CONDITION_MULT[condition] * AUTH_MULT[auth];
+  flaws.forEach(f => trueValue *= FLAW_BY_ID[f].mult);
+  trueValue = Math.max(3, Math.round(trueValue));
+
+  const item = {
+    uid: UID++,
+    name: tpl.name, cat: tpl.cat, wt: tpl.wt, tplGrain: tpl.grain,
+    condition, auth, flaws, trueValue,
+    mark: (tpl.marks && Math.random() < 0.72) ? pick(tpl.marks) : null,
+    inspected: false, appraisal: null,
+    sold: false, paid: 0, isWhale: false,
+    tilt: rnd(-1.4, 1.4)
+  };
+
+  if (opts.whale) makeWhale(item);
+
+  // Asking price. ~55% of a table is priced at or above what it's worth.
+  if (opts.free || venue.blind) {
+    item.ask = 0;
+  } else if (opts.whale) {
+    item.ask = ri(CONFIG.WHALE_ASK[0], CONFIG.WHALE_ASK[1]);
+  } else {
+    const deal = Math.random() < CONFIG.DEAL_RATE;
+    let ask = deal
+      ? item.trueValue * rnd(venue.price[0], venue.price[1])
+      : item.trueValue * rnd(CONFIG.DUD_MARKUP[0], CONFIG.DUD_MARKUP[1]);
+    ask = Math.max(1, Math.round(ask));
+    if (ask >= 40) ask = Math.round(ask/5)*5;
+    item.ask = ask;
+  }
+  item.origAsk = item.ask;
+  item.floor = Math.max(1, Math.round(item.ask * rnd(CONFIG.FLOOR_RANGE[0], CONFIG.FLOOR_RANGE[1])));
+  return item;
+}
+
+// The White Whale: a real find wearing a dull coat.
+function makeWhale(item){
+  item.isWhale = true;
+  item.condition = pick(["Fair","Good"]);
+  item.auth = "genuine";
+  item.flaws = [];
+  item.trueValue = ri(CONFIG.WHALE_VALUE[0], CONFIG.WHALE_VALUE[1]);
+}
+
+function eyeFor(cat){
+  const t = state.therese;
+  const bonus = t.bonusCats.includes(cat) ? 2 : 0;
+  return clamp(t.eye + bonus, 1, 5);
+}
+
+/* appraise — commits an inspection to an item. May lie, and never says so. */
+function appraise(item){
+  const eye = eyeFor(item.cat);
+  const band = CONFIG.EYE_BANDS[eye];
+  const misread = Math.random() < (CONFIG.MISREAD_CHANCE[eye] ?? 0);
+
+  let center = item.trueValue;
+  let auth = item.auth;
+  let flaws = item.flaws.slice();
+
+  if (misread){
+    center = item.trueValue * (Math.random() < 0.5 ? rnd(0.25,0.55) : rnd(1.7,2.9));
+    auth = pick(AUTH_TYPES.filter(x => x !== item.auth));
+    if (flaws.length && Math.random() < 0.6) flaws = [];
+    else if (!flaws.length && Math.random() < 0.5) flaws = [pick(FLAWS).id];
+  }
+
+  item.inspected = true;
+  item.appraisal = {
+    lo: Math.max(1, Math.round(center * (1 - band))),
+    hi: Math.round(center * (1 + band)),
+    auth, flaws, mark: item.mark, eye, misread   // misread is stored, never rendered
+  };
+  return item.appraisal;
+}
+
+// The player's own number. Never falls back to trueValue — an uninspected
+// item is worth exactly what she paid or what the tag said, nothing more.
+const estimateOf = item =>
+  item.appraisal ? (item.appraisal.lo + item.appraisal.hi)/2
+                 : Math.max(5, item.ask || item.paid || 5);
+
+/* resolveHaggle — one exchange. Returns {ok, roll, dc, total, gap, refused} */
+function resolveHaggle(offer, floorSum, askSum, venue, bundle){
+  const under = (floorSum - offer) / floorSum;
+  if (offer >= floorSum) return { ok:true, instant:true, offer };
+
+  let dc;
+  if (under <= 0.10) dc = CONFIG.HAGGLE_DC.within10;
+  else if (under <= 0.25) dc = CONFIG.HAGGLE_DC.within25;
+  else if (under <= 0.40) dc = CONFIG.HAGGLE_DC.within40;
+  else return { ok:false, refused:true, offer, under };
+
+  dc += venue.dcMod;
+  if (bundle) dc += CONFIG.BUNDLE_DC_MOD;
+
+  const roll = d20();
+  const total = roll + state.therese.charm;
+  return { ok: total >= dc, roll, dc, total, offer, under, bundle };
+}
+
+/* computeInterest — the formula, exactly as specified. */
+function computeInterest(L){
+  const item = L.item;
+  const noise = ri(-CONFIG.INTEREST_NOISE, CONFIG.INTEREST_NOISE);
+  const photoBonus = L.photo === "staged"
+    ? (state.flags.lightbox ? CONFIG.LIGHTBOX_STAGED : CONFIG.PHOTO_STAGED)
+    : CONFIG.PHOTO_SNAP;
+
+  //   interest = category_demand
+  //            + (keyword_matches * 8) - (keyword_misses * 6)
+  //            + photo_bonus + duration_bonus + shipping_bonus
+  //            + condition_modifier
+  //            - (start_price / true_value) * 25
+  //            + random(-10, +10)
+  let interest =
+      demandFor(item.cat)
+    + (L.kwHits * CONFIG.KEYWORD_HIT)
+    - (L.kwMiss * CONFIG.KEYWORD_MISS)
+    + photoBonus
+    + CONFIG.DURATION_BONUS[L.duration]
+    + (L.freeShip ? CONFIG.SHIPPING_FREE_BONUS : 0)
+    + (L.cat === item.cat ? CONFIG.CATEGORY_RIGHT : CONFIG.CATEGORY_WRONG)
+    + CONFIG.CONDITION_MOD[item.condition]
+    - (L.startPrice / item.trueValue) * CONFIG.START_PRICE_WEIGHT
+    + noise;
+
+  interest += state.therese.listingInterest;
+  if (L.disclose) interest += CONFIG.DISCLOSE_PENALTY;
+  if (state.therese.rating < CONFIG.RATING_THRESHOLD) interest -= CONFIG.RATING_PENALTY;
+  if (state.flags.listingBoost) interest += state.flags.listingBoost;
+
+  L.noise = noise; L.photoBonus = photoBonus;
+  return Math.round(interest);
+}
+
+/* closeAuction — money moves here and nowhere else for a sale. */
+function closeAuction(L, early){
+  const item = L.item;
+  const t = state.therese;
+
+  if (L.interest < CONFIG.INTEREST_FLOOR){
+    L.status = "unsold";
+    logLine(`No bids on the ${item.name}. Seven days of nobody. It comes back to the shelf.`, "bad");
+    return;
+  }
+
+  let final = item.trueValue * (CONFIG.PRICE_BASE + L.interest / CONFIG.PRICE_DIVISOR);
+  if (L.bin && final > L.bin) final = L.bin;
+  if (early) final = L.bin;
+  if (state.flags.repeatBuyer){ final *= 1.15; state.flags.repeatBuyer = false; L.repeat = true; }
+  final = Math.round(final*100)/100;
+
+  const feePct = t.feePct;
+  const shipCost = L.freeShip ? CONFIG.SHIP_COST[item.wt] : 0;
+  const fees = Math.round((final*feePct + CONFIG.LISTING_FEE + shipCost)*100)/100;
+  const net = Math.round((final - fees)*100)/100;
+
+  t.cash += net;
+  L.status = "sold"; L.final = final; L.fees = fees; L.net = net;
+  item.sold = true;
+  // It's shipped. The trunk space comes back.
+  state.inventory = state.inventory.filter(i => i.uid !== item.uid);
+
+  const profit = Math.round((net - item.paid)*100)/100;
+  recordFlip(item, profit);
+  state.stats.sold++;
+  state.stats.soldNames.push(item.name);
+  if (item.isWhale) state.flags.whaleFate = `sold for ${money(final)}`;
+
+  logLine(`SOLD — ${item.name} at ${money(final)}${early?" (Buy It Now)":""}${L.repeat?" (Marcy, bless her, paid over)":""}. Fees ${money(fees)}. In the can: ${money(net)}.`, "good");
+  logLine(`It was really worth ${money(item.trueValue)}. ${profit>=0 ? "Made" : "Lost"} ${money(Math.abs(profit))} on it.`, profit>=0?"good":"bad");
+
+  // Fakes and undisclosed flaws come back.
+  const soldDirty = (item.auth !== "genuine" && !L.disclose) || (item.flaws.length && !L.disclose);
+  if (soldDirty && Math.random() < CONFIG.RETURN_CHANCE){
+    state.pendingReturns.push({ listing:L, day: state.day + CONFIG.RETURN_DELAY });
+  }
+}
+
+function recordFlip(item, profit){
+  const rec = { name:item.name, profit };
+  if (!state.stats.best || profit > state.stats.best.profit) state.stats.best = rec;
+  if (!state.stats.worst || profit < state.stats.worst.profit) state.stats.worst = rec;
+}
+
+/* ---------------------------------------------------------------
+   4. STATE + PHASE MACHINE
+   Phases: 'create' | 'morning' | 'venue' | 'haggle' | 'bid'
+           | 'evening' | 'listing' | 'won' | 'lost'
+   Every button's enabled state derives from state.phase.
+   --------------------------------------------------------------- */
+const PHASES = ["create","morning","venue","haggle","bid","evening","listing","won","lost"];
+
+let state = null;
+
+function newState(){
+  return {
+    phase: "create",
+    day: 1,
+    therese: null,
+    venue: null,
+    table: [],
+    inventory: [],
+    listings: [],
+    log: [],
+    modal: null,
+    pendingReturns: [],
+    closings: [],
+    visitsLeft: 0,
+    inspectsLeft: 0,
+    eveningActions: 0,
+    todayEvent: null,
+    venueOffers: [],
+    storage: null,
+    flags: {
+      drift: [], rivalSkim:false, repeatBuyer:false, gasSurcharge:0,
+      extraVenue:false, extraVisit:0, inspectPenalty:0, listingBoost:0,
+      lightbox:false, rentMisses:0, whalePlaced:false, whaleFate:"never turned up",
+      whaleSeen:false, tableLocked:false
+    },
+    stats: { bought:0, sold:0, spent:0, daysWorked:0, best:null, worst:null, soldNames:[] },
+    creation: { name:"Therese", bg:null }
+  };
+}
+
+function logLine(text, cls){
+  state.log.unshift({ day: state.day, text, cls: cls || "" });
+  if (state.log.length > 220) state.log.pop();
+}
+
+/* ---- day flow ------------------------------------------------ */
+function startRun(){
+  const bg = BACKGROUNDS.find(b => b.id === state.creation.bg) || BACKGROUNDS[0];
+  state.therese = {
+    name: state.creation.name.trim() || "Therese",
+    bgName: bg.name, bgId: bg.id,
+    cash: bg.cash, eye: bg.eye, charm: bg.charm, trunk: bg.trunk,
+    bonusCats: bg.bonusCats.slice(),
+    feePct: bg.feePct ?? CONFIG.FEE_PCT,
+    listingInterest: bg.listingInterest,
+    visitsPerDay: CONFIG.VISITS_PER_DAY + bg.visits,
+    rating: CONFIG.RATING_START
+  };
+  state.phase = "morning";
+  logLine(`Day one. ${money(state.therese.cash)} in the coffee can and a full tank. Let's go find something.`, "big");
+  beginMorning();
+}
+
+function beginMorning(){
+  state.phase = "morning";
+  state.flags.rivalSkim = false;
+  state.flags.gasSurcharge = 0;
+  state.flags.extraVenue = false;
+  state.flags.extraVisit = 0;
+  state.flags.inspectPenalty = 0;
+  state.flags.listingBoost = 0;
+  state.flags.drift = state.flags.drift.filter(x => state.day <= x.until);
+
+  // The morning roll.
+  const ev = weightedPick(EVENTS, e => e.w);
+  const line = ev.fx(state);
+  state.todayEvent = { name: ev.name, line };
+  logLine(`☀ ${ev.name}. ${line}`, "roll");
+
+  state.visitsLeft = state.therese.visitsPerDay + state.flags.extraVisit;
+  rollVenueOffers();
+  if (state.therese.cash < 0) return endRun(false, "in the hole");
+}
+
+function rollVenueOffers(){
+  const n = 3 + (state.flags.extraVenue ? 1 : 0);
+  const pool = VENUES.slice();
+  const offers = [];
+  while (offers.length < n && pool.length){
+    const v = pool.splice(Math.floor(Math.random()*pool.length), 1)[0];
+    offers.push(v);
+  }
+  // If day 24 has passed and the Whale still hasn't surfaced, make sure a
+  // venue that can carry it is actually on the morning's list.
+  if (!state.flags.whalePlaced && state.day >= CONFIG.WHALE_FORCE_DAY
+      && !offers.some(v => v.id === "estate" || v.id === "storage")){
+    offers[offers.length-1] = VENUES.find(v => v.id === "estate");
+  }
+  state.venueOffers = offers;
+}
+
+function venueCost(v){ return v.cost + state.flags.gasSurcharge; }
+
+function goToVenue(v){
+  const cost = venueCost(v);
+  if (state.therese.cash < cost){ logLine("Not enough in the can for the gas to get there.", "bad"); return; }
+  state.therese.cash -= cost;
+  state.stats.spent += cost;
+  state.visitsLeft--;
+  state.venue = Object.assign({}, v, { patience: v.patience || CONFIG.PATIENCE_DEFAULT });
+  state.flags.tableLocked = false;
+
+  if (v.blind){ setupStorage(v); state.phase = "bid"; return; }
+
+  state.inspectsLeft = Math.max(1, CONFIG.INSPECTS_BASE + state.therese.eye - state.flags.inspectPenalty);
+  buildTable(v);
+  state.phase = "venue";
+  logLine(`${v.name}. ${v.flavor} Paid ${money(cost)} to be standing here.`);
+}
+
+function whaleEligible(v){
+  return !state.flags.whalePlaced
+      && state.day >= CONFIG.WHALE_EARLIEST_DAY
+      && (v.id === "estate" || v.id === "storage");
+}
+
+function buildTable(v){
+  const items = [];
+  for (let i=0;i<v.items;i++) items.push(generateItem(v));
+
+  if (whaleEligible(v) && (state.day >= CONFIG.WHALE_FORCE_DAY || Math.random() < CONFIG.WHALE_CHANCE)){
+    const dulls = ITEM_TEMPLATES.filter(t => t.dull);
+    const whale = generateItem(v, { template: pick(dulls), whale:true, junky:false });
+    items[ri(0, items.length-1)] = whale;
+    state.flags.whalePlaced = true;
+    state.flags.whaleFate = "still out there";
+  }
+
+  if (state.flags.rivalSkim && v.id === "estate"){
+    items.sort((x,y) => y.trueValue - x.trueValue);
+    const skimmed = items.splice(0, 2);
+    logLine(`Denny had already been through it. Two things gone off the table before I got a number: ${skimmed.map(s=>s.name).join(" and ")}.`, "bad");
+    items.sort(() => Math.random()-0.5);
+  }
+  state.table = items;
+}
+
+function setupStorage(v){
+  const lot = [];
+  for (let i=0;i<CONFIG.STORAGE_LOT_SIZE;i++) lot.push(generateItem(v, { free:true }));
+  if (whaleEligible(v) && (state.day >= CONFIG.WHALE_FORCE_DAY || Math.random() < CONFIG.WHALE_CHANCE)){
+    const dulls = ITEM_TEMPLATES.filter(t => t.dull);
+    lot[ri(0, lot.length-1)] = generateItem(v, { template: pick(dulls), whale:true, free:true, junky:false });
+    state.flags.whalePlaced = true;
+    state.flags.whaleFate = "still out there";
+  }
+  const total = lot.reduce((s,i)=>s+i.trueValue,0);
+  const bidders = [];
+  const names = ["the man with the clipboard","the couple in matching vests","the kid with the cash roll","a woman who never blinks","the guy from the flea market"];
+  const chosen = names.slice().sort(()=>Math.random()-0.5).slice(0, CONFIG.STORAGE_BIDDERS);
+  chosen.forEach(n => bidders.push({ name:n, cap: Math.max(5, Math.round(total * rnd(CONFIG.STORAGE_CAP_RANGE[0], CONFIG.STORAGE_CAP_RANGE[1]))) }));
+  state.storage = {
+    lot, bidders, total,
+    glimpse: lot.slice().sort(()=>Math.random()-0.5).slice(0, CONFIG.STORAGE_GLIMPSE).map(i => i.cat),
+    resolved: null
+  };
+  logLine(`Unit 114. Boxes to the ceiling, a lamp with no shade, and ninety seconds with a flashlight.`);
+}
+
+function leaveVenue(){
+  state.table = [];
+  state.venue = null;
+  if (state.visitsLeft > 0){ state.phase = "morning"; }
+  else beginEvening();
+}
+
+function beginEvening(){
+  state.phase = "evening";
+  state.eveningActions = CONFIG.EVENING_ACTIONS;
+  state.closings = [];
+
+  // listings tick
+  state.listings.filter(l => l.status === "active").forEach(l => {
+    l.daysLeft--;
+    const heat = Math.max(0, l.interest);
+    l.watchers += Math.max(0, Math.round(heat/12 + rnd(-0.6, 1.6)));
+    if (heat >= CONFIG.INTEREST_FLOOR) l.bids += (Math.random() < heat/90 ? ri(1,3) : 0);
+  });
+
+  // BIN early closes
+  state.listings.filter(l => l.status==="active" && l.bin && l.interest>=35 && l.daysLeft>0).forEach(l => {
+    if (Math.random() < CONFIG.BIN_EARLY_CLOSE_CHANCE/3){
+      closeAuction(l, true);
+      state.closings.push(l);
+    }
+  });
+
+  // closes
+  state.listings.filter(l => l.status==="active" && l.daysLeft<=0).forEach(l => {
+    closeAuction(l, false);
+    state.closings.push(l);
+  });
+
+  // returns land
+  const due = state.pendingReturns.filter(r => r.day <= state.day);
+  state.pendingReturns = state.pendingReturns.filter(r => r.day > state.day);
+  due.forEach(r => {
+    const L = r.listing, item = L.item;
+    state.therese.cash -= L.final;
+    state.therese.rating = Math.max(0, state.therese.rating - CONFIG.RATING_HIT);
+    L.status = "returned";
+    state.stats.sold = Math.max(0, state.stats.sold - 1);
+    const why = item.auth !== "genuine" ? `they had it looked at, and it's ${item.auth}` : `they found the ${FLAW_BY_ID[item.flaws[0]].name}`;
+    logLine(`RETURN — the ${item.name} came back: ${why}. −${money(L.final)} reversed, BidBarn keeps the fees. Rating ${state.therese.rating}%.`, "bad");
+    if (state.inventory.length < state.therese.trunk){
+      item.sold = false; item.listed = false; item.returned = true;
+      state.inventory.push(item);
+    } else {
+      logLine("No room in the trunk for it either. It goes to the curb.", "bad");
+    }
+  });
+
+  // repairs finish
+  state.inventory.forEach(it => {
+    if (it.inShopUntil && state.day >= it.inShopUntil){
+      it.inShopUntil = null;
+      logLine(`The ${it.name} is off the bench and back together.`, "good");
+    }
+  });
+
+  // rent
+  if (CONFIG.RENT_DAYS.includes(state.day)){
+    if (state.therese.cash >= CONFIG.RENT){
+      state.therese.cash -= CONFIG.RENT;
+      logLine(`Rent day. ${money(CONFIG.RENT)} under the landlord's door. ${money(state.therese.cash)} left.`, "roll");
+    } else {
+      state.flags.rentMisses++;
+      if (state.flags.rentMisses > CONFIG.RENT_MISSES_ALLOWED){
+        logLine(`Rent missed twice. He's changing the locks Friday.`, "bad");
+        return endRun(false, "missed rent twice");
+      }
+      logLine(`Couldn't make rent. He gave me the look and one more week. That's the only one I get.`, "bad");
+    }
+  }
+
+  if (state.therese.cash < 0) return endRun(false, "in the hole");
+  if (state.closings.length) logLine(`${state.closings.length} listing${state.closings.length>1?"s":""} closed tonight.`, "roll");
+}
+
+function advanceDay(){
+  state.stats.daysWorked++;
+  if (state.day >= CONFIG.TOTAL_DAYS){
+    return endRun(state.therese.cash >= CONFIG.GOAL_CASH);
+  }
+  state.day++;
+  beginMorning();
+}
+
+function endRun(won, reason){
+  state.phase = won ? "won" : "lost";
+  state.endReason = reason || "";
+  const c = state.therese.cash;
+  state.rank = c >= 4000 ? "the whole flea market's talking"
+             : c >= CONFIG.GOAL_CASH ? "a good month"
+             : c >= 700 ? "rent money"
+             : c >= 190 ? "broke even"
+             : "a hard thirty days";
+  logLine(won ? `Thirty days. ${money(c)} in the can.` : `The run is over. ${reason||""}`, won?"big":"bad");
+}
+
+/* ---------------------------------------------------------------
+   5. RENDER — one function, redraws everything from state
+   --------------------------------------------------------------- */
+const $ = sel => document.querySelector(sel);
+const stage = $("#stage"), side = $("#side"), modalRoot = $("#modal-root");
+
+function render(){
+  if (!state){ return; }
+  renderTop();
+  renderStage();
+  renderSide();
+  renderBottom();
+  renderModal();
+}
+
+function renderTop(){
+  const t = state.therese;
+  const pct = t ? clamp(t.cash / CONFIG.GOAL_CASH, 0, 1) * 100 : 0;
+  $("#goalfill").style.width = pct + "%";
+  $("#goaltext").textContent = t ? `${money(t.cash)} / ${money(CONFIG.GOAL_CASH)}` : "";
+  $("#tickline").textContent = t
+    ? `DAY ${state.day} OF ${CONFIG.TOTAL_DAYS}  ·  ${state.phase.toUpperCase()}  ·  RENT DUE DAY ${nextRentDay()}`
+    : "A FOLDING TABLE, A LOUPE, AND THIRTY DAYS";
+}
+function nextRentDay(){
+  return CONFIG.RENT_DAYS.find(d => d >= state.day) || "—";
+}
+
+function renderStage(){
+  switch(state.phase){
+    case "create":  stage.innerHTML = viewCreate(); break;
+    case "morning": stage.innerHTML = viewMorning(); break;
+    case "venue":
+    case "haggle":  stage.innerHTML = viewVenue(); break;
+    case "bid":     stage.innerHTML = viewStorage(); break;
+    case "evening":
+    case "listing": stage.innerHTML = viewEvening(); break;
+    case "won":
+    case "lost":    stage.innerHTML = viewEnd(); break;
+  }
+}
+
+/* ---- create -------------------------------------------------- */
+function viewCreate(){
+  const c = state.creation;
+  return `<div class="create-wrap">
+    <div class="stage-head"><div class="sign">Thrifty Therese</div></div>
+    <p class="sub">SATURDAY, 7:40 AM · THE SIGNS ARE ALREADY STAPLED TO THE POLES</p>
+    <label class="sub" for="nm" style="display:block;margin-bottom:4px">SHE GOES BY</label>
+    <input id="nm" class="namefield" data-bind="name" value="${esc(c.name)}" maxlength="18" aria-label="Her name">
+    <div class="bg-row">
+      ${BACKGROUNDS.map(b => `
+        <button class="bg-card" data-act="pick-bg" data-id="${b.id}" aria-pressed="${c.bg===b.id}">
+          <h3>${esc(b.name)}</h3>
+          <div class="nums">
+            ${statBox("CASH", "$"+b.cash)}${statBox("EYE", b.eye)}${statBox("CHARM", b.charm)}${statBox("TRUNK", b.trunk)}
+          </div>
+          <div class="perk">${esc(b.perk)}</div>
+          <div class="perk" style="border:0;padding-top:0;font-style:italic">${esc(b.flavor)}</div>
+        </button>`).join("")}
+    </div>
+    <div class="mission">"Rent's $125 a week. Goal is $2,000 in the coffee can by day 30.<br>Everything between here and there is a folding table with something good on it."</div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="btn go big" data-act="start-run" ${c.bg?"":"disabled"}>${c.bg ? "Load the car" : "Pick a background first"}</button>
+    </div>
+  </div>`;
+}
+const statBox = (u,b) => `<div class="stat"><u>${u}</u><b>${b}</b></div>`;
+
+/* ---- morning ------------------------------------------------- */
+function viewMorning(){
+  const ev = state.todayEvent;
+  return `<div class="stage-head">
+      <div class="sign">Day ${state.day} — Morning</div>
+      <div class="sub" style="margin:0">${state.visitsLeft} VISIT${state.visitsLeft===1?"":"S"} LEFT TODAY</div>
+    </div>
+    ${ev ? `<div class="mission" style="text-align:left;font-size:17px">${esc(ev.line)}</div>` : ""}
+    <p class="sub" style="margin-top:16px">WHERE ARE WE GOING?</p>
+    <div class="venue-row">
+      ${state.venueOffers.map((v,i) => {
+        const cost = venueCost(v);
+        const broke = state.therese.cash < cost || state.visitsLeft <= 0;
+        return `<button class="venue-card" style="--tilt:${(i%2?1:-1)*rnd(.4,1.3)}deg" data-act="go-venue" data-id="${v.id}" ${broke?"disabled":""}>
+          <div class="staple"></div>
+          <div class="cost">${money(cost)}</div>
+          <h3>${esc(v.sign)}</h3>
+          <div class="rules"><b>${esc(v.name)}</b><br>${esc(v.flavor)}</div>
+          <div class="rules" style="border-top:1px dotted #c3b79c;padding-top:6px">${esc(v.rule)}<br>${v.blind ? "1 sealed lot of 5" : v.items + " things on the tables"}</div>
+        </button>`;
+      }).join("")}
+    </div>`;
+}
+
+/* ---- venue --------------------------------------------------- */
+function viewVenue(){
+  const v = state.venue;
+  const locked = state.flags.tableLocked;
+  return `<div class="stage-head">
+      <div class="sign">${esc(v.sign)}</div>
+      <div class="sub" style="margin:0">
+        ${esc(v.name).toUpperCase()} · ${state.inspectsLeft} INSPECTION${state.inspectsLeft===1?"":"S"} LEFT
+        ${v.haggle ? ` · SELLER PATIENCE ${v.patience}` : " · FIXED PRICE"}
+        ${locked ? " · <b style='color:#D9702B'>TABLE CLOSED TO YOU</b>" : ""}
+      </div>
+    </div>
+    ${v.haggle && !locked ? `<div style="margin-bottom:10px"><button class="btn hot" data-act="haggle-open" data-uid="">Bundle — name one price for several</button></div>` : ""}
+    <div class="table-top"><div class="grid-items">
+      ${state.table.map((it,i) => itemCard(it, i)).join("")}
+    </div></div>`;
+}
+
+/* An item card shows exactly what a shopper sees across a table.
+   trueValue is never written here — not as text, not as an attribute. */
+function itemCard(it, i){
+  const v = state.venue;
+  const locked = state.flags.tableLocked;
+  const canBuy = !it.sold && !locked && state.therese.cash >= it.ask && state.inventory.length < state.therese.trunk;
+  const ap = it.appraisal;
+  return `<div class="item-card ${it.sold?"sold":""}" data-uid="${it.uid}" data-i="${i}"
+      style="--tilt:${it.tilt.toFixed(2)}deg" tabindex="0"
+      aria-label="${esc(it.name)}, ${esc(it.cat)}, looks ${it.condition}, asking ${money(it.ask)}">
+    <div class="tape"></div>
+    <div class="pricetag ${it.ask<it.origAsk?"cut":""}">${it.sold ? "SOLD" : "$"+it.ask}</div>
+    <div class="glyph">${CATEGORIES[it.cat].glyph}</div>
+    <h3 class="item-name">${esc(it.name)}</h3>
+    <div class="item-meta">${esc(it.cat)} · looks ${it.condition}</div>
+    ${ap ? `<div class="appraisal">
+        <div class="est">${money(ap.lo)} – ${money(ap.hi)}</div>
+        <div>Reads <b>${ap.auth}</b></div>
+        ${ap.mark ? `<div>Mark: <b>${esc(ap.mark)}</b></div>` : ""}
+        <div class="${ap.flaws.length?"bad":""}">${ap.flaws.length ? ap.flaws.map(f=>FLAW_BY_ID[f].name).join(", ") : "no flaws found"}</div>
+      </div>` : `<div class="appraisal" style="opacity:.55">Not looked at yet.</div>`}
+    <div class="card-actions">
+      ${it.sold ? `<span class="item-meta">in the trunk</span>` : `
+        <button class="btn" data-act="inspect" data-uid="${it.uid}" ${it.inspected||state.inspectsLeft<=0?"disabled":""}>Inspect</button>
+        ${v.haggle && !locked ? `<button class="btn" data-act="haggle-open" data-uid="${it.uid}">Haggle</button>` : ""}
+        <button class="btn go" data-act="buy" data-uid="${it.uid}" ${canBuy?"":"disabled"}>Buy $${it.ask}</button>`}
+    </div>
+  </div>`;
+}
+
+/* ---- storage auction ----------------------------------------- */
+function viewStorage(){
+  const s = state.storage;
+  if (s.resolved) return storageResult();
+  return `<div class="stage-head"><div class="sign">Unit 114 — Cash Only</div>
+    <div class="sub" style="margin:0">SEALED BID · WINNER TAKES THE LOT · NO INSPECTION</div></div>
+    <div class="storage"><div class="door">
+      <p class="sub" style="color:#efe7d6;margin-top:0">NINETY SECONDS WITH A FLASHLIGHT. YOU SAW TWO THINGS.</p>
+      <div class="glimpse">
+        ${s.glimpse.map(c => `<div class="box"><span class="g">${CATEGORIES[c].glyph}</span>${esc(c)}</div>`).join("")}
+        ${Array.from({length: CONFIG.STORAGE_LOT_SIZE - s.glimpse.length}).map(()=>`<div class="box dark"><span class="g">❓</span>under a tarp</div>`).join("")}
+      </div>
+      <div class="bidders">${s.bidders.map(b=>`<span>▸ ${esc(b.name)}</span>`).join("")}</div>
+      <div class="offerbar">
+        <label class="sub" style="margin:0;color:#efe7d6" for="bidamt">YOUR SEALED BID</label>
+        <input id="bidamt" type="number" min="0" step="1" value="${Math.min(60, Math.floor(state.therese.cash))}" data-bind="bidamt">
+        <button class="btn hot" data-act="place-bid">Slide it under the door</button>
+        <button class="btn ghost" data-act="walk-storage">Walk away</button>
+      </div>
+      <p class="sub" style="color:#c0b8a8;margin-bottom:0">Trunk space: ${state.therese.trunk - state.inventory.length} of ${state.therese.trunk}. Anything that won't fit gets left in the unit.</p>
+    </div></div>`;
+}
+function storageResult(){
+  const r = state.storage.resolved;
+  return `<div class="stage-head"><div class="sign">Unit 114</div></div>
+    <div class="storage"><div class="door">
+      <p class="mission" style="text-align:left">${esc(r.text)}</p>
+      ${r.won ? `<div class="glimpse">${r.taken.map(i=>`<div class="box"><span class="g">${CATEGORIES[i.cat].glyph}</span>${esc(i.name)}</div>`).join("")}</div>` : ""}
+      <button class="btn go big" data-act="leave-venue">Back to the car</button>
+    </div></div>`;
+}
+
+/* ---- evening ------------------------------------------------- */
+function viewEvening(){
+  const inv = state.inventory;
+  const closings = state.closings || [];
+  return `<div class="stage-head">
+      <div class="sign">Day ${state.day} — The Shop</div>
+      <div class="sub" style="margin:0">${state.eveningActions} EVENING ACTION${state.eveningActions===1?"":"S"} LEFT · KITCHEN TABLE, GOOD LAMP</div>
+    </div>
+    <div class="evening-cols">
+      <div>
+        <p class="sub">THE BENCH — ${inv.length} OF ${state.therese.trunk}</p>
+        ${inv.length ? `<div class="bench">${inv.map(benchCard).join("")}</div>`
+          : `<div class="table-top"><p style="font-family:var(--ledger);font-size:14px;margin:0;color:#4a4235">Nothing on the bench. An empty table on a Tuesday night is its own kind of quiet.</p></div>`}
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" data-act="lot-open" ${inv.filter(canList).length>=CONFIG.LOT_MIN_ITEMS?"":"disabled"}>Bundle a box lot (${CONFIG.LOT_MIN_ITEMS}+)</button>
+          <button class="btn" data-act="buy-lightbox" ${state.flags.lightbox||state.therese.cash<CONFIG.LIGHTBOX_COST?"disabled":""}>
+            ${state.flags.lightbox ? "Lightbox kit ✓" : `Buy lightbox kit — ${money(CONFIG.LIGHTBOX_COST)}`}</button>
+        </div>
+      </div>
+      <div>
+        ${closings.length ? `<div class="closings"><h4>Closed tonight</h4>
+          ${closings.map(l => `<div class="row">${esc(l.item.name)} —
+            ${l.status==="sold" ? `<b>${money(l.final)}</b>, net ${money(l.net)}` : `<i>no bids</i>`}</div>`).join("")}
+        </div>` : ""}
+        <p class="sub" style="margin-top:14px">ON BIDBARN RIGHT NOW</p>
+        ${state.listings.filter(l=>l.status==="active").length
+          ? state.listings.filter(l=>l.status==="active").map(listingRow).join("")
+          : `<div class="listing"><div class="lb" style="grid-column:1/3">Nothing running. An empty store makes no money.</div></div>`}
+        ${state.listings.filter(l=>l.status==="unsold").length ? `<p class="sub" style="margin-top:12px">UNSOLD — RELIST FOR ${money(CONFIG.RELIST_FEE)}</p>
+          ${state.listings.filter(l=>l.status==="unsold").map(l=>`<div class="listing dead">
+            <div class="lt"><span>${esc(l.item.name)}</span><span>${l.interest} int.</span></div>
+            <div class="lb"><span>It sat.</span>
+            <button class="btn" data-act="relist" data-uid="${l.item.uid}" ${state.therese.cash<CONFIG.RELIST_FEE?"disabled":""}>Relist</button></div>
+          </div>`).join("")}` : ""}
+      </div>
+    </div>`;
+}
+
+const canList = it => !it.listed && !it.sold && !it.inShopUntil;
+
+function benchCard(it){
+  const inShop = !!it.inShopUntil;
+  const est = it.appraisal ? `${money(it.appraisal.lo)}–${money(it.appraisal.hi)}` : "never looked at it";
+  const repairCost = Math.max(2, Math.round(estimateOf(it) * CONFIG.REPAIR_COST_PCT));
+  const knownFlaw = it.appraisal && it.appraisal.flaws.length;
+  return `<div class="bench-card ${inShop?"shop":""}">
+    <div style="display:flex;gap:8px;align-items:flex-start">
+      <div class="glyph">${CATEGORIES[it.cat].glyph}</div>
+      <div><h3 class="item-name">${esc(it.name)}</h3>
+      <div class="item-meta">${esc(it.cat)} · paid ${money(it.paid)}</div></div>
+    </div>
+    <div class="cond">${it.condition}${it.returned?" · returned":""}</div>
+    <div class="item-meta">EST ${est}</div>
+    ${inShop ? `<div class="item-meta" style="color:#8e2f22">ON THE BENCH UNTIL DAY ${it.inShopUntil}</div>` : ""}
+    ${it.listed ? `<div class="item-meta" style="color:#2E6B4F">LISTED</div>` : ""}
+    <div class="card-actions">
+      ${it.listed ? "" : `
+      <button class="btn" data-act="clean" data-uid="${it.uid}" ${inShop||state.eveningActions<=0||it.condition==="Mint"?"disabled":""}>Clean</button>
+      <button class="btn" data-act="look" data-uid="${it.uid}" ${it.inspected||state.eveningActions<=0?"disabled":""}>Look it over</button>
+      <button class="btn" data-act="repair" data-uid="${it.uid}" ${inShop||!knownFlaw||state.therese.cash<repairCost?"disabled":""}>Repair ${money(repairCost)}</button>
+      <button class="btn go" data-act="list-open" data-uid="${it.uid}" ${inShop?"disabled":""}>List it</button>`}
+    </div>
+  </div>`;
+}
+
+function listingRow(l){
+  const total = l.duration;
+  const gone = total - l.daysLeft;
+  return `<div class="listing">
+    <div class="lt"><span>${esc(l.item.name)}</span><span>${l.daysLeft}d left</span></div>
+    <div class="lb">
+      <span>Watchers</span><span class="num">${l.watchers}</span>
+      <span>Bids</span><span class="num">${l.bids}</span>
+      <span>Start / BIN</span><span class="num">${money(l.startPrice)}${l.bin?" / "+money(l.bin):""}</span>
+      <div class="bar"><i style="width:${clamp(gone/total,0,1)*100}%"></i></div>
+    </div>
+  </div>`;
+}
+
+/* ---- endings ------------------------------------------------- */
+function viewEnd(){
+  const s = state.stats, t = state.therese;
+  const won = state.phase === "won";
+  return `<div class="summary">
+    <div class="rank">${won ? "DAY 30" : "THE RUN ENDS"}</div>
+    <h2>${won ? esc(t.name)+" made it" : esc(t.name)+" is done"}</h2>
+    <div class="rank">${esc(state.rank)}</div>
+    <p style="font-family:var(--ledger);font-size:13px;line-height:1.55">
+      ${won ? "The can is heavy. She counts it twice on the kitchen table with the lamp on, the way she has every night for a month."
+            : "She counts what's left, which doesn't take long. " + esc(state.endReason || "")}
+    </p>
+    <dl>
+      <dt>Days worked</dt><dd>${s.daysWorked}</dd>
+      <dt>Items bought</dt><dd>${s.bought}</dd>
+      <dt>Items sold</dt><dd>${s.sold}</dd>
+      <dt>Spent on the road</dt><dd>${money(s.spent)}</dd>
+      <dt>Best single flip</dt><dd>${s.best ? esc(s.best.name)+" — "+money(s.best.profit) : "—"}</dd>
+      <dt>Worst single flip</dt><dd>${s.worst ? esc(s.worst.name)+" — "+money(s.worst.profit) : "—"}</dd>
+      <dt>The White Whale</dt><dd>${esc(state.flags.whaleFate)}</dd>
+      <dt>Seller rating</dt><dd>${t.rating}%</dd>
+      <dt>Final cash</dt><dd style="font-family:var(--hand);font-size:22px;color:var(--cashbox)">${money(t.cash)}</dd>
+    </dl>
+    <button class="btn hot big" data-act="new-run">New Run</button>
+  </div>`;
+}
+
+/* ---- right column -------------------------------------------- */
+function renderSide(){
+  if (!state.therese){
+    side.innerHTML = `<div class="panel"><h4>The Job</h4><div class="body" style="font-family:var(--ledger);font-size:12px;line-height:1.6">
+      <p style="margin-top:0">Thirty days. Two hundred dollars, give or take. A loupe on a string.</p>
+      <p><b>Eye</b> tightens what the loupe tells you.<br><b>Charm</b> moves a price.<br><b>Trunk</b> is how much comes home.</p>
+      <p style="margin-bottom:0">Rent's $125 a week either way.</p></div></div>`;
+    return;
+  }
+  const t = state.therese;
+  const used = state.inventory.length, cap = t.trunk;
+  const active = state.listings.filter(l => l.status === "active");
+  side.innerHTML = `
+    <div class="panel card-therese"><h4><span>Therese</span><span>DAY ${state.day}</span></h4><div class="body">
+      <div class="nm">${esc(t.name)}</div>
+      <div class="bg">${esc(t.bgName)}</div>
+      <div class="cashline">${money(t.cash)}</div>
+      <div class="statgrid">${statBox("EYE",t.eye)}${statBox("CHARM",t.charm)}${statBox("TRUNK",cap)}</div>
+      <div style="margin-top:8px">
+        <div class="rowline"><span>Seller rating</span><span class="${t.rating<CONFIG.RATING_THRESHOLD?"warn":""}">${t.rating}%</span></div>
+        <div class="rowline"><span>Next rent</span><span class="${CONFIG.RENT_DAYS.includes(state.day)?"warn":""}">Day ${nextRentDay()} · ${money(CONFIG.RENT)}</span></div>
+        <div class="rowline"><span>Rent missed</span><span class="${state.flags.rentMisses?"warn":""}">${state.flags.rentMisses} of ${CONFIG.RENT_MISSES_ALLOWED+1}</span></div>
+        <div class="rowline"><span>Visits left</span><span>${state.phase==="morning"||state.phase==="venue"?state.visitsLeft:0}</span></div>
+      </div>
+    </div></div>
+
+    <div class="panel"><h4><span>The Trunk</span><span>${used}/${cap}</span></h4><div class="body">
+      <div class="trunkbar"><i class="${used>=cap?"full":""}" style="width:${clamp(used/cap,0,1)*100}%"></i></div>
+      <div style="margin-top:6px">
+        ${used ? state.inventory.map(i=>`<div class="rowline"><span>${CATEGORIES[i.cat].glyph} ${esc(i.name)}</span><span>${i.listed?"listed":money(i.paid)}</span></div>`).join("")
+               : `<div class="rowline"><span style="color:#8b8271">Empty. Room for ${cap}.</span></div>`}
+      </div>
+    </div></div>
+
+    <div class="panel"><h4><span>BidBarn — My Listings</span><span>${active.length}</span></h4><div class="body">
+      ${active.length ? active.map(listingRow).join("") : `<div style="font-family:var(--clerk);font-size:10px;color:#8b8271">No active listings.</div>`}
+    </div></div>
+
+    <div class="panel" id="log"><h4><span>The Notebook</span></h4><div class="body">
+      ${state.log.slice(0,60).map(l => `<div class="logline ${l.cls}"><span class="t">D${l.day}</span>${esc(l.text)}</div>`).join("")}
+    </div></div>`;
+}
+
+/* ---- bottom bar ---------------------------------------------- */
+const PROMPTS = {
+  create:  "Name her, pick where she came from, and load the car.",
+  morning: "Pick a sale. <em>Gas and entry come out of the can.</em>",
+  venue:   "Drag the loupe onto anything that catches your eye. Then haggle, buy, or walk.",
+  haggle:  "Name a number.",
+  bid:     "Write a number on the slip. You only get one.",
+  evening: "Clean it, look it over, list it. Then lock up.",
+  listing: "Fill out the BidBarn form.",
+  won:     "That's the month.",
+  lost:    "That's the month."
+};
+function renderBottom(){
+  const p = state.phase;
+  $("#prompt").innerHTML = PROMPTS[p] || "";
+  const loupe = $("#loupe");
+  const canInspect = p === "venue" && state.inspectsLeft > 0 && !state.flags.tableLocked;
+  loupe.classList.toggle("spent", !canInspect);
+  loupe.setAttribute("aria-disabled", String(!canInspect));
+  $("#inspects").textContent = (p === "venue") ? state.inspectsLeft : "—";
+
+  let btn = "";
+  if (p === "venue") btn = `<button class="btn hot big" data-act="leave-venue">${state.visitsLeft>0 ? "Load the car — next stop" : "Head home"}</button>`;
+  else if (p === "morning") btn = `<button class="btn ghost big" data-act="skip-evening">Skip to the evening</button>`;
+  else if (p === "evening") btn = `<button class="btn hot big" data-act="advance-day">Lock up — Day ${state.day+1}</button>`;
+  else if (p === "won" || p === "lost") btn = `<button class="btn hot big" data-act="new-run">New Run</button>`;
+  $("#advance-slot").innerHTML = btn;
+}
+
+/* ---- modals: haggle (Therese's world) + BidBarn (a worse one) -- */
+function renderModal(){
+  if (!state.modal){ modalRoot.innerHTML = ""; return; }
+  const m = state.modal;
+  if (m.type === "haggle") modalRoot.innerHTML = viewHaggle(m);
+  else if (m.type === "list") modalRoot.innerHTML = viewListForm(m);
+  else if (m.type === "lot") modalRoot.innerHTML = viewLotForm(m);
+}
+
+function viewHaggle(m){
+  const v = state.venue;
+  const items = state.table.filter(i => !i.sold);
+  const sel = items.filter(i => m.sel.includes(i.uid));
+  const askSum = sel.reduce((s,i)=>s+i.ask,0);
+  const bundle = sel.length > 1;
+  return `<div class="scrim"><div class="sheet">
+    <header><span>Across the table</span><span>${esc(v.name)}</span></header>
+    <div class="body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="sub" style="margin:0">PICK WHAT YOU'RE ASKING ABOUT</div>
+        <div style="display:flex;gap:6px;align-items:center"><span class="sub" style="margin:0">PATIENCE</span>
+        <span class="patience">${Array.from({length:v.patience||0}).map(()=>`<i class="on"></i>`).join("")}${Array.from({length:Math.max(0,(VENUES.find(x=>x.id===v.id).patience||3)-(v.patience||0))}).map(()=>`<i></i>`).join("")}</span></div>
+      </div>
+      <div class="haggle-list">
+        ${items.map(i => `<label><input type="checkbox" data-act="toggle-hag" data-uid="${i.uid}" ${m.sel.includes(i.uid)?"checked":""}>
+          <span>${CATEGORIES[i.cat].glyph} ${esc(i.name)}</span><span class="ask">$${i.ask}</span></label>`).join("")}
+      </div>
+      <div class="offerbar">
+        <span style="font-family:var(--clerk);font-size:11px">Asking <b>${money(askSum)}</b>${bundle?` for ${sel.length} things`:""}</span>
+        <span style="flex:1"></span>
+        <span style="font-family:var(--hand);font-size:22px;color:var(--sharpie)">$</span>
+        <input type="number" min="0" step="1" value="${m.offer}" data-bind="offer" aria-label="Your offer">
+        <button class="btn go" data-act="make-offer" ${sel.length?"":"disabled"}>${bundle?"Offer for the lot":"Make the offer"}</button>
+      </div>
+      ${bundle ? `<div class="sub" style="margin:8px 0 0">BUNDLES RESOLVE AGAINST THE SUM OF THE FLOORS AT DC −4</div>` : ""}
+      <div class="exchange">${m.lines.length ? m.lines.map(l=>`<div class="${l.cls||""}">${l.text}</div>`).join("") : `<div style="color:#8b8271">She's waiting. "What were you thinking?"</div>`}</div>
+    </div>
+    <div class="foot"><button class="btn" data-act="close-modal">Walk away</button></div>
+  </div></div>`;
+}
+
+/* BidBarn's listing form — deliberately from a worse era. */
+function viewListForm(m){
+  const it = m.item;
+  const est = estimateOf(it);
+  const picked = m.kw;
+  const knownFlaw = it.appraisal && (it.appraisal.flaws.length || it.appraisal.auth !== "genuine");
+  return `<div class="scrim"><div class="bidbarn">
+    <div class="bb-head"><div class="bb-logo">BidBarn</div><div class="bb-tag">America's Yard Since 1998 — SELL YOUR ITEM (STEP 2 OF 2)</div></div>
+    <div class="bb-nav"><a href="#" onclick="return false">Home</a><a href="#" onclick="return false">My BidBarn</a><a href="#" onclick="return false">Sell</a><a href="#" onclick="return false">Community</a><a href="#" onclick="return false">Help</a></div>
+    <div class="bb-body">
+      <div class="note"><b>Tip from BidBarn:</b> Sellers who use all 3 keywords see up to <span class="blink">400% MORE</span> bids!*</div>
+      <h3>${esc(it.name)}</h3>
+      <table>
+        <tr><th>Your estimate</th><td>${it.appraisal ? `${money(it.appraisal.lo)} &ndash; ${money(it.appraisal.hi)}` : `<i>never inspected — using the tag, ${money(est)}</i>`}</td></tr>
+        <tr><th>Title keywords<br><span style="font-weight:normal">(pick ${CONFIG.KEYWORDS_PICKED})</span></th><td>
+          <div class="kw">${m.kwPool.map((k,i)=>`<button data-act="toggle-kw" data-i="${i}" aria-pressed="${picked.includes(i)}"
+            ${!picked.includes(i)&&picked.length>=CONFIG.KEYWORDS_PICKED?"disabled":""}>${esc(k.word)}</button>`).join("")}</div>
+          <div style="font-size:9px;color:#666;margin-top:3px">${picked.length}/${CONFIG.KEYWORDS_PICKED} chosen. Right words pull bidders. Wrong words push them off.</div>
+        </td></tr>
+        <tr><th>Category</th><td><select data-act="set" data-k="cat">
+          ${CATEGORY_NAMES.map(c=>`<option value="${esc(c)}" ${m.cat===c?"selected":""}>${esc(c)}</option>`).join("")}
+        </select></td></tr>
+        <tr><th>Photos</th><td>
+          <label><input type="radio" name="ph" data-act="set" data-k="photo" data-v="snap" ${m.photo==="snap"?"checked":""}> Phone snap (free, +0)</label><br>
+          <label><input type="radio" name="ph" data-act="set" data-k="photo" data-v="staged" ${m.photo==="staged"?"checked":""} ${state.eveningActions<=0&&m.photo!=="staged"?"disabled":""}>
+            Staged shot (costs one evening action, +${state.flags.lightbox?CONFIG.LIGHTBOX_STAGED:CONFIG.PHOTO_STAGED})${state.flags.lightbox?" <b>[lightbox kit]</b>":""}</label>
+        </td></tr>
+        <tr><th>Starting bid</th><td><select data-act="set" data-k="startFrac">
+          ${[0.25,0.5,0.75,1.0].map(f=>`<option value="${f}" ${m.startFrac==f?"selected":""}>${Math.round(f*100)}% of estimate — ${money(Math.max(0.99, est*f))}</option>`).join("")}
+        </select> <span style="font-size:9px;color:#666">low starts pull bidders</span></td></tr>
+        <tr><th>Buy It Now</th><td><input type="number" min="0" step="1" placeholder="(optional)" value="${m.bin||""}" data-bind="bin" style="width:100px"> <span style="font-size:9px;color:#666">caps the upside, closes fast</span></td></tr>
+        <tr><th>Duration</th><td><select data-act="set" data-k="duration">
+          ${[3,5,7].map(d=>`<option value="${d}" ${m.duration==d?"selected":""}>${d} days (+${CONFIG.DURATION_BONUS[d]} interest)</option>`).join("")}
+        </select></td></tr>
+        <tr><th>Shipping</th><td>
+          <label><input type="radio" name="sh" data-act="set" data-k="freeShip" data-v="1" ${m.freeShip?"checked":""}> FREE SHIPPING (+10, you eat ${money(CONFIG.SHIP_COST[it.wt])})</label><br>
+          <label><input type="radio" name="sh" data-act="set" data-k="freeShip" data-v="0" ${!m.freeShip?"checked":""}> Buyer pays (+0)</label>
+        </td></tr>
+        ${knownFlaw ? `<tr><th>Disclosure</th><td>
+          <label><input type="checkbox" data-act="set" data-k="disclose" data-v="toggle" ${m.disclose?"checked":""}>
+          Describe it honestly: ${esc([...(it.appraisal.flaws.map(f=>FLAW_BY_ID[f].name)), it.appraisal.auth!=="genuine"?it.appraisal.auth:null].filter(Boolean).join(", "))}
+          (${CONFIG.DISCLOSE_PENALTY} interest, no returns)</label></td></tr>` : ""}
+      </table>
+      <div class="hr"></div>
+      <div style="font-size:10px;color:#333">Insertion fee ${money(CONFIG.LISTING_FEE)} · Final value fee ${Math.round(state.therese.feePct*100)}% · Your rating: <b>${state.therese.rating}%</b>${state.therese.rating<CONFIG.RATING_THRESHOLD?` <span class="blink">(below 90% — −15 interest)</span>`:""}</div>
+      <div style="margin-top:8px;display:flex;gap:6px">
+        <button class="bb-btn go" data-act="submit-listing" ${picked.length===CONFIG.KEYWORDS_PICKED?"":"disabled"}>List My Item!</button>
+        <button class="bb-btn" data-act="close-modal">Cancel</button>
+      </div>
+    </div>
+    <div class="bb-foot">*BidBarn makes no guarantee. Copyright 1998-2004 BidBarn Inc. All rights reserved. <a href="#" onclick="return false">Privacy</a></div>
+  </div></div>`;
+}
+
+function viewLotForm(m){
+  const items = state.inventory.filter(canList);
+  const sel = items.filter(i => m.sel.includes(i.uid));
+  const estSum = sel.reduce((s,i)=>s+estimateOf(i),0);
+  return `<div class="scrim"><div class="bidbarn">
+    <div class="bb-head"><div class="bb-logo">BidBarn</div><div class="bb-tag">BOX LOT LISTING — DUMP IT ALL IN ONE PILE</div></div>
+    <div class="bb-body">
+      <h3>Bundle as a lot</h3>
+      <div class="note">Lots list at ${Math.round(CONFIG.LOT_MULTIPLIER*100)}% of the summed value. It's how you clear a shelf.</div>
+      <div class="haggle-list" style="background:#fff">
+        ${items.map(i=>`<label><input type="checkbox" data-act="toggle-lot" data-uid="${i.uid}" ${m.sel.includes(i.uid)?"checked":""}>
+          <span>${CATEGORIES[i.cat].glyph} ${esc(i.name)} (${i.condition})</span><span class="ask">est ${money(estimateOf(i))}</span></label>`).join("")}
+      </div>
+      <p style="font-size:11px">Selected: <b>${sel.length}</b> · Summed estimate <b>${money(estSum)}</b> · Lot lists against <b>${money(estSum*CONFIG.LOT_MULTIPLIER)}</b></p>
+      <div style="margin-top:8px;display:flex;gap:6px">
+        <button class="bb-btn go" data-act="submit-lot" ${sel.length>=CONFIG.LOT_MIN_ITEMS?"":"disabled"}>List The Lot!</button>
+        <button class="bb-btn" data-act="close-modal">Cancel</button>
+      </div>
+    </div>
+    <div class="bb-foot">Copyright 1998-2004 BidBarn Inc.</div>
+  </div></div>`;
+}
+
+/* ---------------------------------------------------------------
+   6. ACTIONS — everything the player can do, keyed by data-act
+   --------------------------------------------------------------- */
+const ACTIONS = {
+  "pick-bg": d => { state.creation.bg = d.id; },
+  "start-run": () => { startRun(); },
+  "new-run": () => { state = newState(); },
+
+  "go-venue": d => { const v = VENUES.find(x=>x.id===d.id); if (v) goToVenue(v); },
+  "skip-evening": () => { state.visitsLeft = 0; beginEvening(); },
+  "leave-venue": () => { leaveVenue(); },
+  "walk-storage": () => { logLine("Let them have it. I've been burned by a tarp before."); leaveVenue(); },
+
+  "inspect": d => { const it = findTable(d.uid); if (it) doInspect(it); },
+
+  "buy": d => {
+    const it = findTable(d.uid); if (!it || it.sold) return;
+    if (state.flags.tableLocked) return;
+    if (state.inventory.length >= state.therese.trunk){ logLine("The trunk's full. Something would have to come out.", "bad"); return; }
+    if (state.therese.cash < it.ask){ logLine("Not enough in the can for that.", "bad"); return; }
+    buyItem(it, it.ask);
+  },
+
+  "haggle-open": d => {
+    if (!state.venue || !state.venue.haggle || state.flags.tableLocked) return;
+    const uid = d.uid ? Number(d.uid) : null;
+    const first = uid ? [uid] : [];
+    const askSum = state.table.filter(i=>first.includes(i.uid)).reduce((s,i)=>s+i.ask,0);
+    state.modal = { type:"haggle", sel:first, offer: Math.max(1, Math.round(askSum*0.6)) || 5, lines:[] };
+    state.phase = "haggle";
+  },
+  "toggle-hag": d => {
+    const m = state.modal, uid = Number(d.uid);
+    const i = m.sel.indexOf(uid);
+    if (i>=0) m.sel.splice(i,1); else m.sel.push(uid);
+    const askSum = state.table.filter(x=>m.sel.includes(x.uid)).reduce((s,x)=>s+x.ask,0);
+    m.offer = Math.max(1, Math.round(askSum*0.6));
+  },
+  "make-offer": () => doHaggle(),
+
+  "close-modal": () => {
+    if (state.phase === "haggle") state.phase = "venue";
+    if (state.phase === "listing") state.phase = "evening";
+    state.modal = null;
+  },
+
+  "place-bid": () => doStorageBid(),
+
+  // evening
+  "clean": d => doClean(findInv(d.uid)),
+  "look":  d => doEveningLook(findInv(d.uid)),
+  "repair":d => doRepair(findInv(d.uid)),
+  "buy-lightbox": () => {
+    if (state.flags.lightbox || state.therese.cash < CONFIG.LIGHTBOX_COST) return;
+    state.therese.cash -= CONFIG.LIGHTBOX_COST;
+    state.flags.lightbox = true;
+    logLine(`Bought a lightbox kit, ${money(CONFIG.LIGHTBOX_COST)}. Two lamps and a white curve. Everything photographs like a catalog now.`, "good");
+  },
+  "list-open": d => openListForm(findInv(d.uid)),
+  "toggle-kw": d => {
+    const m = state.modal, i = Number(d.i);
+    const at = m.kw.indexOf(i);
+    if (at>=0) m.kw.splice(at,1);
+    else if (m.kw.length < CONFIG.KEYWORDS_PICKED) m.kw.push(i);
+  },
+  "set": (d, el) => {
+    const m = state.modal; if (!m) return;
+    const k = d.k;
+    if (k === "cat") m.cat = el.value;
+    else if (k === "startFrac") m.startFrac = parseFloat(el.value);
+    else if (k === "duration") m.duration = parseInt(el.value,10);
+    else if (k === "photo") m.photo = d.v;
+    else if (k === "freeShip") m.freeShip = d.v === "1";
+    else if (k === "disclose") m.disclose = el.checked;
+  },
+  "submit-listing": () => submitListing(),
+  "lot-open": () => { state.modal = { type:"lot", sel:[] }; state.phase = "listing"; },
+  "toggle-lot": d => {
+    const m = state.modal, uid = Number(d.uid);
+    const i = m.sel.indexOf(uid);
+    if (i>=0) m.sel.splice(i,1); else m.sel.push(uid);
+  },
+  "submit-lot": () => submitLot(),
+  "relist": d => doRelist(Number(d.uid)),
+  "advance-day": () => advanceDay()
+};
+
+const findTable = uid => state.table.find(i => i.uid === Number(uid));
+const findInv   = uid => state.inventory.find(i => i.uid === Number(uid));
+
+function doInspect(it){
+  if (it.inspected || state.inspectsLeft <= 0 || state.flags.tableLocked) return;
+  state.inspectsLeft--;
+  const ap = appraise(it);
+  const eye = ap.eye;
+  logLine(`Loupe on the ${it.name}. ${money(ap.lo)}–${money(ap.hi)}, reads ${ap.auth}${ap.mark?`, marked "${ap.mark}"`:""}${ap.flaws.length?`, and there's ${a(FLAW_BY_ID[ap.flaws[0]].name)}`:", clean as far as I can tell"}. (Eye ${eye})`, "roll");
+  if (it.isWhale && ap.lo > 300){
+    logLine(`★ Wait. WAIT. Look at this. Under a ${money(it.ask)} tag.`, "big");
+    state.flags.whaleSeen = true;
+  }
+}
+
+function buyItem(it, price){
+  state.therese.cash -= price;
+  state.stats.spent += price;
+  state.stats.bought++;
+  it.sold = true;
+  const copy = Object.assign({}, it, { paid: price, sold:false, listed:false });
+  state.inventory.push(copy);
+  if (it.isWhale) state.flags.whaleFate = `bought for ${money(price)}`;
+  logLine(`Bought the ${it.name} for ${money(price)}.${price < it.origAsk ? ` Tag said ${money(it.origAsk)}.` : ""}`, "good");
+}
+
+function doHaggle(){
+  const m = state.modal, v = state.venue;
+  const sel = state.table.filter(i => m.sel.includes(i.uid) && !i.sold);
+  if (!sel.length) return;
+  const offer = Math.max(0, Math.round(Number(m.offer) || 0));
+  const floorSum = sel.reduce((s,i)=>s+i.floor,0);
+  const askSum = sel.reduce((s,i)=>s+i.ask,0);
+  const bundle = sel.length > 1;
+
+  if (offer > state.therese.cash){
+    m.lines.unshift({ text:`You don't have ${money(offer)} on you. Don't offer it.`, cls:"r" });
+    return;
+  }
+  if (state.inventory.length + sel.length > state.therese.trunk){
+    m.lines.unshift({ text:`That won't fit in the trunk. ${state.therese.trunk - state.inventory.length} space left.`, cls:"r" });
+    return;
+  }
+
+  const res = resolveHaggle(offer, floorSum, askSum, v, bundle);
+
+  if (res.instant){
+    m.lines.unshift({ text:`"${money(offer)}? Sold." She takes it before you can change your mind.` });
+    logLine(`"${money(offer)}? Sold."`, "good");
+    finishHaggleBuy(sel, offer);
+    return;
+  }
+  if (res.refused){
+    v.patience--;
+    m.lines.unshift({ text:`"No. Come on now." She turns to somebody else. <span class="r">(offer ${Math.round(res.under*100)}% under the floor — automatic refusal, patience −1)</span>` });
+    logLine(`Lowballed at ${money(offer)}. She wasn't amused.`, "bad");
+    checkPatience();
+    return;
+  }
+
+  const label = bundle ? `the ${sel.length} of them` : `the ${sel[0].name}`;
+  if (res.ok){
+    m.lines.unshift({ text:`"...alright. ${money(offer)} for ${label}." <span class="r">d20 ${res.roll} + Charm ${state.therese.charm} = ${res.total} vs DC ${res.dc} — SUCCESS</span>` });
+    logLine(`Haggle on ${label}: d20 ${res.roll} + ${state.therese.charm} = ${res.total} vs DC ${res.dc}. Got it for ${money(offer)}.`, "roll");
+    finishHaggleBuy(sel, offer);
+  } else {
+    v.patience--;
+    // Seller counters between the offer and the asking price.
+    const counterTotal = Math.max(offer+1, Math.round(offer + (askSum - offer) * rnd(0.45, 0.82)));
+    const scale = counterTotal / askSum;
+    sel.forEach(i => { const na = Math.max(1, Math.round(i.ask * scale)); if (na < i.ask) i.ask = na; });
+    const newSum = sel.reduce((s,i)=>s+i.ask,0);
+    m.lines.unshift({ text:`"I can't do that. I could do ${money(newSum)}." <span class="r">d20 ${res.roll} + Charm ${state.therese.charm} = ${res.total} vs DC ${res.dc} — FAILED by ${res.dc-res.total}, patience −1</span>` });
+    logLine(`Haggle on ${label}: ${res.total} vs DC ${res.dc}, short by ${res.dc-res.total}. She counters ${money(newSum)}.`, "roll");
+    m.offer = Math.max(1, Math.round(newSum * 0.85));
+    checkPatience();
+  }
+}
+
+function finishHaggleBuy(sel, offer){
+  // Split the agreed price across the items proportionally to their tags.
+  const askSum = sel.reduce((s,i)=>s+i.ask,0) || 1;
+  let spent = 0;
+  sel.forEach((it, idx) => {
+    const share = idx === sel.length-1 ? offer - spent : Math.round(offer * (it.ask/askSum));
+    spent += share;
+    buyItem(it, share);
+  });
+  state.modal.sel = [];
+  state.modal.offer = 5;
+}
+
+function checkPatience(){
+  const v = state.venue;
+  if (v.patience <= 0){
+    state.flags.tableLocked = true;
+    state.modal = null;
+    state.phase = "venue";
+    logLine(`"I think we're done here." The table's closed to me for the day.`, "bad");
+  }
+}
+
+function doStorageBid(){
+  const s = state.storage;
+  const raw = state.modal?.bidamt ?? document.getElementById("bidamt")?.value;
+  const bid = Math.max(0, Math.round(Number(raw) || 0));
+  if (bid > state.therese.cash){ logLine("Can't write a number bigger than what's in the can.", "bad"); return; }
+
+  const top = s.bidders.reduce((m,b)=> b.cap > m.cap ? b : m, s.bidders[0]);
+  const won = bid > top.cap;
+
+  if (!won){
+    s.resolved = { won:false, text:`The auctioneer reads them out. ${top.name} wrote ${money(top.cap)}. You wrote ${money(bid)}. The door comes down.` };
+    logLine(`Lost unit 114 — ${top.name} took it at ${money(top.cap)}. Out the ${money(CONFIG.STORAGE_ENTRY)} entry and nothing else.`, "bad");
+    state.storage.lot.forEach(i => { if (i.isWhale) state.flags.whaleFate = "went home in somebody else's van"; });
+    return;
+  }
+
+  state.therese.cash -= bid;
+  state.stats.spent += bid;
+  const room = state.therese.trunk - state.inventory.length;
+  const taken = s.lot.slice(0, Math.max(0, room));
+  const left = s.lot.length - taken.length;
+  taken.forEach((it, idx) => {
+    it.paid = Math.round((bid / Math.max(1,taken.length)) * 100)/100;
+    it.sold = false; it.listed = false;
+    state.inventory.push(it);
+    state.stats.bought++;
+    if (it.isWhale) state.flags.whaleFate = `came out of unit 114`;
+  });
+  s.resolved = { won:true, taken,
+    text:`Yours at ${money(bid)}. They cut the lock and hand you a flashlight.${left?` You could only carry ${taken.length} of the five — ${left} stayed in the unit.`:""} Nothing is inspected. That's tonight's job.` };
+  logLine(`Won unit 114 at ${money(bid)}. ${taken.length} things in the trunk, none of them looked at.`, "good");
+}
+
+function doClean(it){
+  if (!it || state.eveningActions <= 0 || it.inShopUntil) return;
+  const idx = CONDITIONS.indexOf(it.condition);
+  if (idx >= CONDITIONS.length-1) return;
+  state.eveningActions--;
+  const risky = state.therese.eye < CONFIG.CLEAN_SAFE_EYE && Math.random() < CONFIG.CLEAN_FAIL_CHANCE;
+  if (risky && idx > 0){
+    it.condition = CONDITIONS[idx-1];
+    it.trueValue = Math.max(3, Math.round(it.trueValue * (CONDITION_MULT[it.condition]/CONDITION_MULT[CONDITIONS[idx]])));
+    logLine(`Went at the ${it.name} with the wrong thing. Took the patina right off with it. Now it's ${it.condition}.`, "bad");
+  } else {
+    it.condition = CONDITIONS[idx+1];
+    it.trueValue = Math.max(3, Math.round(it.trueValue * (CONDITION_MULT[it.condition]/CONDITION_MULT[CONDITIONS[idx]])));
+    logLine(`Cleaned the ${it.name}. Warm water, soft cloth, patience. ${it.condition} now.`, "good");
+  }
+}
+
+function doEveningLook(it){
+  if (!it || it.inspected || state.eveningActions <= 0) return;
+  state.eveningActions--;
+  const ap = appraise(it);
+  logLine(`Took the loupe to the ${it.name} under the good lamp. ${money(ap.lo)}–${money(ap.hi)}, reads ${ap.auth}${ap.flaws.length?`, ${FLAW_BY_ID[ap.flaws[0]].name}`:""}.`, "roll");
+  if (it.isWhale && ap.lo > 300) logLine(`★ That came out of a storage unit. Sit down.`, "big");
+}
+
+function doRepair(it){
+  if (!it || it.inShopUntil) return;
+  const cost = Math.max(2, Math.round(estimateOf(it) * CONFIG.REPAIR_COST_PCT));
+  if (state.therese.cash < cost) return;
+  if (!it.flaws.length){
+    // Player thought there was a flaw (misread). Money spent, nothing found.
+    state.therese.cash -= cost;
+    it.inShopUntil = state.day + CONFIG.REPAIR_DAYS;
+    if (it.appraisal) it.appraisal.flaws = [];
+    logLine(`Paid ${money(cost)} to have the ${it.name} looked at. There was nothing wrong with it. That's on me.`, "bad");
+    return;
+  }
+  state.therese.cash -= cost;
+  const fixed = it.flaws.shift();
+  it.trueValue = Math.max(3, Math.round(it.trueValue / FLAW_BY_ID[fixed].mult));
+  it.inShopUntil = state.day + CONFIG.REPAIR_DAYS;
+  if (it.appraisal) it.appraisal.flaws = it.appraisal.flaws.filter(f => f !== fixed);
+  logLine(`${money(cost)} and two days on the bench to take the ${FLAW_BY_ID[fixed].name} out of the ${it.name}.`, "good");
+}
+
+/* Keyword pool: 4 true, 4 wrong, 4 noise, shuffled. */
+function buildKeywordPool(it){
+  const trueWords = [it.cat.split(" ")[0].toLowerCase(), it.condition.toLowerCase(),
+                     it.wt === "heavy" ? "large" : "small"];
+  if (it.mark) trueWords.push(String(it.mark).split(/[ ,]/)[0].toLowerCase());
+  const auth = it.appraisal ? it.appraisal.auth : it.auth;
+  trueWords.push(auth === "genuine" ? "authentic" : auth);
+  const pool = [];
+  trueWords.slice(0,4).forEach(w => pool.push({ word:w, kind:"true" }));
+  const otherCats = CATEGORY_NAMES.filter(c => c !== it.cat).sort(()=>Math.random()-0.5).slice(0,2);
+  otherCats.forEach(c => pool.push({ word:c.split(" ")[0].toLowerCase(), kind:"wrong" }));
+  const wrongCond = CONDITIONS.filter(c => c !== it.condition).sort(()=>Math.random()-0.5).slice(0,2);
+  wrongCond.forEach(c => pool.push({ word:c.toLowerCase(), kind:"wrong" }));
+  KEYWORD_NOISE.slice().sort(()=>Math.random()-0.5).slice(0,4).forEach(w => pool.push({ word:w, kind:"noise" }));
+  return pool.sort(()=>Math.random()-0.5);
+}
+
+function openListForm(it){
+  if (!it || it.inShopUntil) return;
+  state.modal = {
+    type:"list", item:it, kwPool: buildKeywordPool(it), kw:[],
+    cat: it.cat, photo:"snap", startFrac:0.5, bin:"", duration:5, freeShip:false, disclose:false
+  };
+  state.phase = "listing";
+}
+
+function submitListing(){
+  const m = state.modal, it = m.item;
+  if (m.kw.length !== CONFIG.KEYWORDS_PICKED) return;
+  if (state.therese.cash < CONFIG.LISTING_FEE){ logLine("Can't even cover the insertion fee.", "bad"); return; }
+  if (m.photo === "staged"){
+    if (state.eveningActions <= 0){ logLine("No evening left for a staged shot.", "bad"); return; }
+    state.eveningActions--;
+  }
+
+  const est = estimateOf(it);
+  const startPrice = Math.max(0.99, Math.round(est * m.startFrac * 100)/100);
+  const bin = m.bin ? Math.max(startPrice, Number(m.bin)) : null;
+
+  const kwHits = m.kw.filter(i => m.kwPool[i].kind === "true").length;
+  const kwMiss = m.kw.filter(i => m.kwPool[i].kind === "wrong").length;
+
+  const L = {
+    item: it, cat: m.cat, kwHits, kwMiss, photo: m.photo, startPrice, bin,
+    duration: m.duration, daysLeft: m.duration, freeShip: m.freeShip, disclose: m.disclose,
+    words: m.kw.map(i => m.kwPool[i].word),
+    status: "active", watchers: 0, bids: 0
+  };
+  L.interest = computeInterest(L);
+  L.watchers = Math.max(0, Math.round(L.interest/6));
+
+  state.therese.cash -= CONFIG.LISTING_FEE;
+  it.listed = true;
+  state.listings.unshift(L);
+  state.modal = null;
+  state.phase = "evening";
+
+  logLine(`Listed the ${it.name} — "${L.words.join(" ")}" — ${m.duration} days, start ${money(startPrice)}${bin?`, BIN ${money(bin)}`:""}. Interest reads ${L.interest}.`, L.interest<CONFIG.INTEREST_FLOOR?"bad":"good");
+  if (L.interest < CONFIG.INTEREST_FLOOR) logLine(`That one's going to sit. I can feel it.`, "bad");
+}
+
+function submitLot(){
+  const m = state.modal;
+  const items = state.inventory.filter(i => m.sel.includes(i.uid) && canList(i));
+  if (items.length < CONFIG.LOT_MIN_ITEMS) return;
+  if (state.therese.cash < CONFIG.LISTING_FEE) return;
+
+  const trueSum = items.reduce((s,i)=>s+i.trueValue,0);
+  const estSum = items.reduce((s,i)=>s+estimateOf(i),0);
+  const lot = {
+    uid: UID++, name: `box lot: ${items.length} things`, cat: items[0].cat, wt: "heavy",
+    condition: "Fair", auth: "genuine", flaws: [], mark: null,
+    trueValue: Math.max(3, Math.round(trueSum * CONFIG.LOT_MULTIPLIER)),
+    inspected: true, isWhale: false, tilt: 0,
+    paid: items.reduce((s,i)=>s+i.paid,0), ask: 0, origAsk: 0, floor: 0,
+    appraisal: { lo: Math.round(estSum*0.55), hi: Math.round(estSum*0.85), auth:"genuine", flaws:[], mark:null, eye:5, misread:false }
+  };
+
+  const L = {
+    item: lot, cat: lot.cat, kwHits: 2, kwMiss: 0, photo:"snap",
+    startPrice: Math.max(0.99, Math.round(estSum * CONFIG.LOT_MULTIPLIER * 0.4)),
+    bin: null, duration: 5, daysLeft: 5, freeShip: false, disclose: true,
+    words: ["box","lot","mixed"], status:"active", watchers:0, bids:0
+  };
+  L.interest = computeInterest(L);
+  L.watchers = Math.max(0, Math.round(L.interest/6));
+
+  items.forEach(i => { i.listed = true; i.inLot = true; });
+  state.inventory = state.inventory.filter(i => !i.inLot);
+  state.therese.cash -= CONFIG.LISTING_FEE;
+  state.listings.unshift(L);
+  state.modal = null;
+  state.phase = "evening";
+  logLine(`Boxed ${items.length} things into one lot and listed it. Somebody out there wants a mystery.`, "good");
+}
+
+function doRelist(uid){
+  const L = state.listings.find(l => l.item.uid === uid && l.status === "unsold");
+  if (!L || state.therese.cash < CONFIG.RELIST_FEE) return;
+  state.therese.cash -= CONFIG.RELIST_FEE;
+  L.status = "active";
+  L.daysLeft = L.duration;
+  L.watchers = Math.max(0, Math.round(L.interest/6));
+  L.bids = 0;
+  L.interest = computeInterest(L);
+  logLine(`Relisted the ${L.item.name} for ${money(CONFIG.RELIST_FEE)}. New week, new bidders. Interest ${L.interest}.`);
+}
+
+/* ---------------------------------------------------------------
+   7. THE LOUPE — drag it onto a card. While it's held over one, a
+   magnified circle follows the cursor and shows the surface. On
+   release the inspection is committed and spent.
+   The magnified detail is composed at drag time and lives only
+   inside the lens: nothing true about an item is ever written into
+   the card's DOM before the player has earned it.
+   --------------------------------------------------------------- */
+const lens = $("#lens"), lensInner = $("#lens-inner");
+const LENS_R = 78, ZOOM = 2.4;
+let dragging = false, hoverCard = null, hoverItem = null;
+
+function loupeEnabled(){
+  return state && state.phase === "venue" && state.inspectsLeft > 0 && !state.flags.tableLocked;
+}
+
+$("#loupe").addEventListener("pointerdown", e => {
+  if (!loupeEnabled()) return;
+  e.preventDefault();
+  dragging = true;
+  $("#loupe").classList.add("dragging");
+  $("#loupe").setPointerCapture(e.pointerId);
+  lens.classList.add("on");
+  moveLens(e.clientX, e.clientY);
+});
+$("#loupe").addEventListener("pointermove", e => { if (dragging) moveLens(e.clientX, e.clientY); });
+$("#loupe").addEventListener("pointerup", e => {
+  if (!dragging) return;
+  dragging = false;
+  $("#loupe").classList.remove("dragging");
+  lens.classList.remove("on");
+  if (hoverCard) hoverCard.classList.remove("lens-target");
+  const target = hoverItem;
+  hoverCard = null; hoverItem = null; lensInner.innerHTML = "";
+  if (target && !target.inspected){ doInspect(target); render(); }
+});
+$("#loupe").addEventListener("pointercancel", () => {
+  dragging = false; lens.classList.remove("on");
+  $("#loupe").classList.remove("dragging");
+  if (hoverCard) hoverCard.classList.remove("lens-target");
+  hoverCard = null; hoverItem = null; lensInner.innerHTML = "";
+});
+// Keyboard fallback for the loupe itself; each card also has an Inspect button.
+$("#loupe").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  if (!loupeEnabled()) return;
+  const next = state.table.find(i => !i.inspected && !i.sold);
+  if (next){ doInspect(next); render(); }
+});
+
+function moveLens(x, y){
+  lens.style.left = (x - LENS_R - 7) + "px";
+  lens.style.top  = (y - LENS_R - 7) + "px";
+
+  lens.style.visibility = "hidden";
+  const under = document.elementFromPoint(x, y);
+  lens.style.visibility = "";
+  const card = under && under.closest ? under.closest(".item-card") : null;
+
+  if (card !== hoverCard){
+    if (hoverCard) hoverCard.classList.remove("lens-target");
+    hoverCard = card;
+    hoverItem = null;
+    lensInner.innerHTML = "";
+    if (card){
+      const it = findTable(card.dataset.uid);
+      if (it && !it.sold){
+        hoverItem = it;
+        card.classList.add("lens-target");
+        buildLensContent(card, it);
+      }
+    } else {
+      lens.innerHTML = "";
+      lens.appendChild(lensInner);
+      const e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "grain of the table, and dust";
+      lens.appendChild(e);
+    }
+  }
+
+  if (hoverCard && hoverItem){
+    const r = hoverCard.getBoundingClientRect();
+    const px = x - r.left, py = y - r.top;
+    lensInner.style.transform = `translate(${LENS_R - px*ZOOM}px, ${LENS_R - py*ZOOM}px) scale(${ZOOM})`;
+  }
+}
+
+function buildLensContent(cardEl, item){
+  lens.querySelectorAll(".empty").forEach(n => n.remove());
+  lensInner.innerHTML = "";
+  const clone = cardEl.cloneNode(true);
+  clone.classList.add("lens-clone");
+  clone.style.width = cardEl.offsetWidth + "px";
+  clone.style.minHeight = cardEl.offsetHeight + "px";
+  clone.querySelectorAll(".card-actions").forEach(n => n.remove());
+  clone.appendChild(grainNode(item));
+  lensInner.appendChild(clone);
+}
+
+// The surface truth: what a magnifier actually shows you.
+function grainNode(item){
+  const g = document.createElement("div");
+  g.className = "grain";
+  const weave = document.createElement("div");
+  weave.className = "weave";
+  g.appendChild(weave);
+
+  const lines = [];
+  (item.tplGrain || []).forEach(t => lines.push(t));
+  lines.push(AUTH_TELL[item.auth]);
+  item.flaws.forEach(f => lines.push(FLAW_BY_ID[f].tell));
+  if (!item.flaws.length) lines.push("nothing hiding in the seams, near as you can tell");
+
+  const tops = [30, 58, 86, 114, 140];
+  lines.slice(0,5).forEach((t, i) => {
+    const el = document.createElement("div");
+    el.className = "gl";
+    el.style.top = (tops[i] || 150) + "px";
+    el.style.left = (6 + (i%2)*10) + "px";
+    el.textContent = t;
+    g.appendChild(el);
+  });
+
+  if (item.mark){
+    const s = document.createElement("div");
+    s.className = "stamp";
+    s.textContent = item.mark;
+    g.appendChild(s);
+  }
+  if (item.flaws.includes("crack") || item.flaws.includes("chip")){
+    for (let i=0;i<3;i++){
+      const f = document.createElement("div");
+      f.className = "fissure";
+      f.style.top = (40 + i*22) + "px";
+      f.style.left = (14 + i*9) + "px";
+      f.style.width = (50 + i*18) + "px";
+      f.style.transform = `rotate(${rnd(-24,24).toFixed(1)}deg)`;
+      g.appendChild(f);
+    }
+  }
+  return g;
+}
+
+/* ---------------------------------------------------------------
+   Event wiring: one delegated click handler, one input binder.
+   Every state change ends in render().
+   --------------------------------------------------------------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  if (el.disabled) return;
+  // Form controls are handled by the change listener below; letting click
+  // through as well would toggle a checkbox twice and cancel itself out.
+  if (el.tagName === "SELECT") return;
+  if (el.tagName === "INPUT" && (el.type === "checkbox" || el.type === "radio")) return;
+  const act = ACTIONS[el.dataset.act];
+  if (!act) return;
+  act(el.dataset, el, e);
+  render();
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || !ACTIONS[el.dataset.act]) return;
+  if (el.tagName === "SELECT" || el.type === "radio" || el.type === "checkbox"){
+    ACTIONS[el.dataset.act](el.dataset, el, e);
+    render();
+  }
+});
+// Bound inputs write straight into state without a re-render, so the
+// caret stays where the player put it.
+document.addEventListener("input", e => {
+  const el = e.target.closest("[data-bind]");
+  if (!el) return;
+  const k = el.dataset.bind;
+  if (k === "name") state.creation.name = el.value;
+  else if (state.modal) state.modal[k] = el.value;
+  else if (k === "bidamt") { /* read at submit */ }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && state && state.modal){ ACTIONS["close-modal"](); render(); }
+  // Cards are focusable; Enter inspects, matching the loupe.
+  if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("item-card")){
+    const it = findTable(document.activeElement.dataset.uid);
+    if (it && !it.inspected && state.inspectsLeft > 0){ doInspect(it); render(); }
+  }
+});
+
+/* ---------------------------------------------------------------
+   EXTENSION POINTS, gathered:
+     - new venue types      -> append to VENUES (see comment there)
+     - new item templates   -> append to ITEM_TEMPLATES (one object)
+     - new events           -> append to EVENTS (one object with fx)
+     - new flaws            -> append to FLAWS
+     - new categories       -> add to CATEGORIES, then tag templates
+     - multi-week seasons   -> CONFIG.TOTAL_DAYS / RENT_DAYS drive it;
+                               endRun() is the only place a run stops
+     - skill leveling       -> nothing reads therese.eye/charm except
+                               eyeFor() and resolveHaggle(); raise them
+                               anywhere and the whole game follows
+   --------------------------------------------------------------- */
+
+state = newState();
+render();
+</script>
+</body>
+</html>
